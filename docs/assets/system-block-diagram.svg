@@ -44,15 +44,16 @@
   <text x="36" y="63" class="font subtitle">板端 0.4 TOPS NPU 常駐手勢感知（影像不離板） ＋ 本機電腦 FastAPI 與純 CPU Ollama Gemma 4 語音語意推論</text>
 
   <!-- Legend -->
-  <g transform="translate(765, 28)">
-    <rect x="0" y="0" width="320" height="34" rx="17" fill="#ffffff" stroke="#cbd5e1"/>
+  <g transform="translate(702, 28)">
+    <rect x="0" y="0" width="388" height="34" rx="17" fill="#ffffff" stroke="#cbd5e1"/>
     <line x1="16" y1="17" x2="36" y2="17" stroke="#0284c7" stroke-width="2.5"/>
     <text x="42" y="21" class="font box-desc" font-weight="600">Wi-Fi HTTP</text>
-    <line x1="114" y1="17" x2="134" y2="17" stroke="#475569" stroke-width="2"/>
-    <text x="140" y="21" class="font box-desc" font-weight="600">板內匯流排</text>
-    <line x1="212" y1="17" x2="232" y2="17" stroke="#059669" stroke-width="2.5"/>
-    <text x="238" y="21" class="font box-desc" font-weight="600">本機推論</text>
-    <line x1="292" y1="17" x2="306" y2="17" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 2"/>
+    <line x1="112" y1="17" x2="132" y2="17" stroke="#475569" stroke-width="2"/>
+    <text x="138" y="21" class="font box-desc" font-weight="600">板內匯流排</text>
+    <line x1="208" y1="17" x2="228" y2="17" stroke="#059669" stroke-width="2.5"/>
+    <text x="234" y="21" class="font box-desc" font-weight="600">本機推論</text>
+    <line x1="292" y1="17" x2="312" y2="17" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 2"/>
+    <text x="318" y="21" class="font box-desc" font-weight="600">遠端推播</text>
   </g>
 
   <!-- ZONE 1: Edge Hardware (AMB82-mini) -->
@@ -123,7 +124,7 @@
   <text x="683" y="95" text-anchor="middle" class="font zone-label" fill="#ffffff">本機推論與控制層 · PC Brain</text>
 
   <!-- FastAPI Brain -->
-  <rect x="576" y="122" width="262" height="142" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="576" y="122" width="246" height="142" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
   <rect x="592" y="136" width="136" height="20" rx="10" fill="#d1fae5"/>
   <text x="660" y="150" text-anchor="middle" class="font chip" fill="#047857">Python FastAPI · :8765</text>
   <text x="592" y="177" class="font box-title">Brain 中樞服務 (main.py)</text>
@@ -133,42 +134,44 @@
   <text x="592" y="252" class="font box-desc">• Edge TTS 語音回覆與保活執行緒</text>
 
   <!-- Ollama Gemma 4 -->
-  <rect x="866" y="122" width="200" height="142" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
-  <rect x="882" y="136" width="122" height="20" rx="10" fill="#d1fae5"/>
-  <text x="943" y="150" text-anchor="middle" class="font chip" fill="#047857">Ollama · :11434</text>
-  <text x="882" y="177" class="font box-title">Gemma 4 E2B</text>
-  <text x="882" y="196" class="mono box-desc" font-size="10.2">shuidi-gemma4-cpu</text>
-  <text x="882" y="216" class="font box-desc">num_gpu=0 · ctx=1024</text>
-  <text x="882" y="234" class="font box-desc">keep_alive: -1 常駐</text>
-  <text x="882" y="252" class="font box-desc" fill="#047857" font-weight="700">音訊推論 2.16–2.27s</text>
+  <rect x="876" y="122" width="190" height="142" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="892" y="136" width="122" height="20" rx="10" fill="#d1fae5"/>
+  <text x="953" y="150" text-anchor="middle" class="font chip" fill="#047857">Ollama · :11434</text>
+  <text x="892" y="177" class="font box-title">Gemma 4 E2B</text>
+  <text x="892" y="196" class="mono box-desc" font-size="10.2">shuidi-gemma4-cpu</text>
+  <text x="892" y="216" class="font box-desc">num_gpu=0 · ctx=1024</text>
+  <text x="892" y="234" class="font box-desc">keep_alive: -1 常駐</text>
+  <text x="892" y="252" class="font box-desc" fill="#047857" font-weight="700">音訊推論 2.16–2.27s</text>
 
   <!-- SQLite + Skins + Launcher -->
-  <rect x="576" y="294" width="154" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="576" y="294" width="150" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
   <text x="592" y="319" class="font box-title">SQLite 資料庫</text>
   <text x="592" y="338" class="font box-desc">FIFO 待辦 · 草稿冪等</text>
   <text x="592" y="354" class="font box-desc">事件紀錄與設定檔</text>
 
-  <rect x="744" y="294" width="154" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
-  <text x="760" y="319" class="font box-title">皮膚與語音模組</text>
-  <text x="760" y="338" class="font box-desc">3套 RGB565 RLE 皮膚</text>
-  <text x="760" y="354" class="font box-desc">zh-TW HsiaoChen TTS</text>
+  <rect x="748" y="294" width="150" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="764" y="319" class="font box-title">皮膚與語音模組</text>
+  <text x="764" y="338" class="font box-desc">3套 RGB565 RLE 皮膚</text>
+  <text x="764" y="354" class="font box-desc">zh-TW HsiaoChen TTS</text>
 
-  <rect x="912" y="294" width="154" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
-  <text x="928" y="319" class="font box-title">桌面啟動器</text>
-  <text x="928" y="338" class="font box-desc">自動選可用 Port</text>
-  <text x="928" y="354" class="font box-desc">區網掃描板子 IP</text>
+  <rect x="916" y="294" width="150" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="932" y="319" class="font box-title">桌面啟動器</text>
+  <text x="932" y="338" class="font box-desc">自動選可用 Port</text>
+  <text x="932" y="354" class="font box-desc">區網掃描板子 IP</text>
 
   <!-- PC Internal Arrows -->
-  <line x1="838" y1="193" x2="864" y2="193" stroke="#059669" stroke-width="2.2" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
-  <text x="851" y="182" text-anchor="middle" class="font edge-label" fill="#047857">HTTP</text>
-  <line x1="653" y1="264" x2="653" y2="292" stroke="#475569" stroke-width="1.8" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
-  <line x1="782" y1="264" x2="821" y2="292" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
-  <line x1="948" y1="292" x2="782" y2="264" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowSlate)"/>
+  <line x1="822" y1="193" x2="874" y2="193" stroke="#059669" stroke-width="2.2" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
+  <rect x="830" y="166" width="38" height="17" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="849" y="178" text-anchor="middle" class="font edge-label" fill="#047857" font-size="9.5">HTTP</text>
+
+  <line x1="651" y1="264" x2="651" y2="292" stroke="#475569" stroke-width="1.8" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+  <line x1="786" y1="264" x2="786" y2="292" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <path d="M 991 292 L 991 278 L 806 278 L 806 266" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowSlate)"/>
 
   <!-- ZONE 3: User Facing & Remote -->
   <rect x="548" y="422" width="542" height="113" rx="16" fill="#fef3c7" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6 4"/>
-  <rect x="566" y="411" width="180" height="24" rx="12" fill="#d97706"/>
-  <text x="656" y="427" text-anchor="middle" class="font zone-label" fill="#ffffff">遠端提醒與網頁主控</text>
+  <rect x="630" y="411" width="176" height="24" rx="12" fill="#d97706"/>
+  <text x="718" y="427" text-anchor="middle" class="font zone-label" fill="#ffffff">遠端提醒與網頁主控</text>
 
   <rect x="576" y="447" width="242" height="68" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#shadow)"/>
   <text x="592" y="472" class="font box-title">Web 控制台（選用輔助）</text>
@@ -189,10 +192,11 @@
   <text x="513" y="298" text-anchor="middle" class="font edge-label" fill="#0369a1">HUD / TTS 回送</text>
   <text x="513" y="314" text-anchor="middle" class="font box-desc" font-size="10">倒數 seconds 指令</text>
 
-  <!-- Brain -> Web / ntfy -->
-  <path d="M 697 362 L 697 445" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
-  <path d="M 821 264 C 895 270, 951 395, 951 445" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowAmber)"/>
-  <text x="975" y="405" class="font edge-label" fill="#b45309">HTTPS JSON</text>
+  <!-- Brain -> Web / ntfy (clean orthogonal corridors, zero card overlap) -->
+  <line x1="600" y1="362" x2="600" y2="445" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+  <path d="M 737 264 L 737 401 L 951 401 L 951 445" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrowAmber)"/>
+  <rect x="814" y="391" width="84" height="19" rx="6" fill="#f8fafc" stroke="#fcd34d" stroke-width="1"/>
+  <text x="856" y="404" text-anchor="middle" class="font edge-label" fill="#b45309" font-size="9.8">HTTPS JSON</text>
 
   <!-- Footer Note -->
   <rect x="30" y="556" width="1060" height="42" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
