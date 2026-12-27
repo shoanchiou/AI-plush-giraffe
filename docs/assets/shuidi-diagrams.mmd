@@ -1,0 +1,24 @@
+%% 水滴｜斷點 2.0 — 系統方塊圖（可貼至 https://mermaid.live 自由編輯與匯出 PNG/SVG）
+flowchart LR
+  subgraph Edge["邊緣硬體層 · AMB82-mini (RTL8735B)"]
+    CAM["板載 2MP 鏡頭\nRGB888 Planar"] -->|MIPI| MCU["AMB82-mini\n0.4 TOPS NPU 常駐 gesture\nHTTP :8080"]
+    SD["microSD 卡\nNN_MDL/*.nb · skins/*.rle\nMP3 · wifi.cfg"] <-->|SDIO| MCU
+    MCU -->|SPI 20MHz| TFT["ILI9341 TFT\n240x320 大字倒數"]
+    BTN["實體按鍵\nD1/D3 vdd_pulldown"] -->|GPIO| MCU
+    MCU <-->|ADC/DAC| AUD["麥克風 & PAM8403\n按需啟用免底噪"]
+  end
+
+  subgraph PC["本機推論與控制層 · PC Brain"]
+    BRAIN["Python FastAPI :8765\n事件輪詢 · HUD 合成\nFIFO 去重 · TTS"] <-->|HTTP :11434| OLLAMA["Ollama Gemma 4 E2B\nshuidi-gemma4-cpu\nkeep_alive=-1 (2.2s)"]
+    BRAIN <--> DB["SQLite 資料庫\nFIFO 佇列 · 草稿冪等"]
+    BRAIN --> SKINS["3套 RLE 皮膚 & Edge TTS"]
+  end
+
+  subgraph Remote["遠端提醒與輔助介面"]
+    WEB["Web 主控台"]
+    NTFY["ntfy 手機推播\n暫停 5 / 10 分鐘"]
+  end
+
+  MCU <-->|"Wi-Fi HTTP\n事件/WAV ⇄ HUD/指令"| BRAIN
+  DB <--> WEB
+  BRAIN -.->|"HTTPS JSON"| NTFY

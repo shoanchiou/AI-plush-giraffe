@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="水滴｜斷點 2.0 軟體運作流程圖">
+  <defs>
+    <style>
+      .font { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Consolas", monospace; }
+      .title { font-size: 18px; font-weight: 800; fill: #0f172a; }
+      .subtitle { font-size: 12px; fill: #475569; }
+      .lane-title { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; }
+      .node-title { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .node-desc { font-size: 10.6px; fill: #475569; }
+      .el { font-size: 10px; font-weight: 700; fill: #334155; }
+    </style>
+    <filter id="sh" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1120" height="560" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="36" y="42" class="font title">核心軟體運作流程圖（精簡四主線）</text>
+  <text x="36" y="63" class="font subtitle">開機即常駐手勢 NPU，零切換頁面；語音、手勢、按鈕三種輸入皆匯入一致的番茄鐘與 FIFO 待辦狀態機</text>
+
+  <!-- LANE 1: Boot -->
+  <rect x="30" y="88" width="1060" height="90" rx="14" fill="#e0f2fe" fill-opacity="0.45" stroke="#bae6fd"/>
+  <text x="48" y="109" class="font lane-title" fill="#0369a1">1 · 開機初始化</text>
+
+  <rect x="48" y="119" width="185" height="46" rx="23" fill="#0284c7" filter="url(#sh)"/>
+  <text x="140" y="147" text-anchor="middle" class="font node-title" fill="#ffffff">AMB82 上電啟動</text>
+
+  <rect x="275" y="119" width="235" height="46" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="392" y="139" text-anchor="middle" class="font node-title">讀 SD 卡模型 / wifi.cfg</text>
+  <text x="392" y="155" text-anchor="middle" class="font node-desc">自動偵測按鈕極性 vdd_pulldown</text>
+
+  <rect x="552" y="119" width="245" height="46" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="674" y="139" text-anchor="middle" class="font node-title">常駐 gesture NPU</text>
+  <text x="674" y="155" text-anchor="middle" class="font node-desc">palm + hand_landmark 零切換</text>
+
+  <rect x="839" y="119" width="230" height="46" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="954" y="139" text-anchor="middle" class="font node-title">TFT 大字番茄鐘待機</text>
+  <text x="954" y="155" text-anchor="middle" class="font node-desc">Brain 保活載入 shuidi-gemma4-cpu</text>
+
+  <line x1="233" y1="142" x2="272" y2="142" stroke="#0284c7" stroke-width="2" marker-end="url(#arB)"/>
+  <line x1="510" y1="142" x2="549" y2="142" stroke="#0284c7" stroke-width="2" marker-end="url(#arB)"/>
+  <line x1="797" y1="142" x2="836" y2="142" stroke="#0284c7" stroke-width="2" marker-end="url(#arB)"/>
+
+  <!-- LANE 2: Voice -> Gemma 4 -->
+  <rect x="30" y="196" width="1060" height="122" rx="14" fill="#ecfdf5" fill-opacity="0.55" stroke="#a7f3d0"/>
+  <text x="48" y="218" class="font lane-title" fill="#047857">2 · 長按語音 → Gemma 4 雙路解析（2.16–2.27s）</text>
+
+  <rect x="48" y="236" width="166" height="62" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="131" y="261" text-anchor="middle" class="font node-title">長按實體按鍵</text>
+  <text x="131" y="279" text-anchor="middle" class="font node-desc">RAM 錄 8kHz WAV（≤12s）</text>
+
+  <rect x="252" y="236" width="194" height="62" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="349" y="261" text-anchor="middle" class="font node-title">Ollama 純 CPU 推論</text>
+  <text x="349" y="279" text-anchor="middle" class="font node-desc">輸出單一 JSON + 確定性保底</text>
+
+  <!-- Decision diamond-ish pill -->
+  <rect x="486" y="236" width="136" height="62" rx="31" fill="#059669" filter="url(#sh)"/>
+  <text x="554" y="263" text-anchor="middle" class="font node-title" fill="#ffffff">intent 分流</text>
+  <text x="554" y="280" text-anchor="middle" class="font node-desc" fill="#d1fae5">時間口令優先</text>
+
+  <!-- Branches -->
+  <rect x="668" y="214" width="192" height="44" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="764" y="233" text-anchor="middle" class="font node-title">set_timer（秒/分鐘）</text>
+  <text x="764" y="249" text-anchor="middle" class="font node-desc">免草稿直接開始倒數</text>
+
+  <rect x="668" y="266" width="192" height="44" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="764" y="285" text-anchor="middle" class="font node-title">push_task（隨記隨有）</text>
+  <text x="764" y="301" text-anchor="middle" class="font node-desc">建立 30s 草稿等待確認</text>
+
+  <rect x="898" y="236" width="171" height="62" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="983" y="261" text-anchor="middle" class="font node-title">同步板端 HUD</text>
+  <text x="983" y="279" text-anchor="middle" class="font node-desc">TTS 語音＋螢幕顯示</text>
+
+  <line x1="214" y1="267" x2="249" y2="267" stroke="#059669" stroke-width="2" marker-end="url(#arG)"/>
+  <line x1="446" y1="267" x2="483" y2="267" stroke="#059669" stroke-width="2" marker-end="url(#arG)"/>
+  <path d="M 622 256 L 665 236" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arG)"/>
+  <path d="M 622 278 L 665 288" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arG)"/>
+  <path d="M 860 236 L 895 256" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arB)"/>
+  <path d="M 860 288 L 895 278" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arB)"/>
+
+  <!-- LANE 3: Idempotent Gestures -->
+  <rect x="30" y="336" width="1060" height="106" rx="14" fill="#fff1f2" fill-opacity="0.45" stroke="#fecdd3"/>
+  <text x="48" y="357" class="font lane-title" fill="#be123c">3 · 冪等手勢與防連觸狀態機（3s 冷卻 ＋ 放手 &gt;350ms 才解鎖）</text>
+
+  <rect x="48" y="369" width="180" height="58" rx="10" fill="#ffffff" stroke="#fb7185" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="138" y="393" text-anchor="middle" class="font node-title">手勢穩定 &gt;700ms</text>
+  <text x="138" y="411" text-anchor="middle" class="font node-desc">通過冷卻與 Release-Latch</text>
+
+  <rect x="274" y="369" width="242" height="58" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="395" y="393" text-anchor="middle" class="font node-title">👍 thumbs_up（開始／確認）</text>
+  <text x="395" y="411" text-anchor="middle" class="font node-desc">有草稿→FIFO 排隊（去重）；否則啟跑</text>
+
+  <rect x="546" y="369" width="234" height="58" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="663" y="393" text-anchor="middle" class="font node-title">✋ open_palm（永遠暫停）</text>
+  <text x="663" y="411" text-anchor="middle" class="font node-desc">連比不反向啟動，開始計休息時間</text>
+
+  <rect x="810" y="369" width="259" height="58" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="939" y="393" text-anchor="middle" class="font node-title">👎 thumbs_down（取消／刪首筆）</text>
+  <text x="939" y="411" text-anchor="middle" class="font node-desc">有草稿→取消；否則移出最舊第 1 項</text>
+
+  <line x1="228" y1="398" x2="271" y2="398" stroke="#e11d48" stroke-width="2" marker-end="url(#arR)"/>
+  <line x1="516" y1="398" x2="543" y2="398" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="780" y1="398" x2="807" y2="398" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- LANE 4: 1Hz Render + ntfy -->
+  <rect x="30" y="460" width="1060" height="80" rx="14" fill="#fef3c7" fill-opacity="0.5" stroke="#fde68a"/>
+  <text x="48" y="481" class="font lane-title" fill="#b45309">4 · 硬體 1Hz 解耦重繪與 ntfy 暫停提醒</text>
+
+  <rect x="48" y="490" width="260" height="40" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="178" y="515" text-anchor="middle" class="font node-title">板端每秒更新 4 號大字 MM:SS</text>
+
+  <rect x="350" y="490" width="268" height="40" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="484" y="515" text-anchor="middle" class="font node-title">遇 ✋ 暫停 → 啟動休息計時</text>
+
+  <rect x="660" y="490" width="208" height="40" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="764" y="515" text-anchor="middle" class="font node-title">滿 5 / 10 分鐘推播 ntfy</text>
+
+  <rect x="910" y="490" width="159" height="40" rx="10" fill="#d97706" filter="url(#sh)"/>
+  <text x="989" y="515" text-anchor="middle" class="font node-title" fill="#ffffff">繼續專注即撤銷</text>
+
+  <line x1="308" y1="510" x2="347" y2="510" stroke="#d97706" stroke-width="2" marker-end="url(#arA)"/>
+  <line x1="618" y1="510" x2="657" y2="510" stroke="#d97706" stroke-width="2" marker-end="url(#arA)"/>
+  <line x1="868" y1="510" x2="907" y2="510" stroke="#d97706" stroke-width="2" marker-end="url(#arA)"/>
+</svg>

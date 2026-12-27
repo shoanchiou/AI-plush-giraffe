@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="水滴｜斷點 2.0 系統方塊圖">
+  <defs>
+    <style>
+      .font { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Consolas", "SFMono-Regular", monospace; }
+      .title { font-size: 18px; font-weight: 800; fill: #0f172a; }
+      .subtitle { font-size: 12px; font-weight: 500; fill: #475569; }
+      .zone-label { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; }
+      .box-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .box-desc { font-size: 11px; fill: #475569; }
+      .chip { font-size: 10px; font-weight: 700; }
+      .edge-label { font-size: 10.5px; font-weight: 700; }
+    </style>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="chipBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1120" height="620" rx="20" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="font title">水滴｜斷點 2.0 雙層 Edge AI 系統方塊圖</text>
+  <text x="36" y="63" class="font subtitle">板端 0.4 TOPS NPU 常駐手勢感知（影像不離板） ＋ 本機電腦 FastAPI 與純 CPU Ollama Gemma 4 語音語意推論</text>
+
+  <!-- Legend -->
+  <g transform="translate(765, 28)">
+    <rect x="0" y="0" width="320" height="34" rx="17" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="16" y1="17" x2="36" y2="17" stroke="#0284c7" stroke-width="2.5"/>
+    <text x="42" y="21" class="font box-desc" font-weight="600">Wi-Fi HTTP</text>
+    <line x1="114" y1="17" x2="134" y2="17" stroke="#475569" stroke-width="2"/>
+    <text x="140" y="21" class="font box-desc" font-weight="600">板內匯流排</text>
+    <line x1="212" y1="17" x2="232" y2="17" stroke="#059669" stroke-width="2.5"/>
+    <text x="238" y="21" class="font box-desc" font-weight="600">本機推論</text>
+    <line x1="292" y1="17" x2="306" y2="17" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 2"/>
+  </g>
+
+  <!-- ZONE 1: Edge Hardware (AMB82-mini) -->
+  <rect x="30" y="90" width="445" height="445" rx="16" fill="#e0f2fe" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="48" y="79" width="215" height="24" rx="12" fill="url(#chipBlue)"/>
+  <text x="155" y="95" text-anchor="middle" class="font zone-label" fill="#ffffff">邊緣硬體層 · AMB82-mini</text>
+
+  <!-- MCU Core -->
+  <rect x="58" y="232" width="388" height="106" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.2" filter="url(#shadow)"/>
+  <rect x="74" y="246" width="126" height="20" rx="10" fill="#e0f2fe"/>
+  <text x="137" y="260" text-anchor="middle" class="font chip" fill="#0369a1">RTL8735B · 0.4 TOPS</text>
+  <text x="74" y="287" class="font box-title">AmebaPro2 主控與 Wi-Fi HTTP 服務</text>
+  <text x="74" y="307" class="font box-desc">常駐 NPU 手勢辨識 · 1Hz 本地番茄鐘重繪 · 雙緩衝防撕裂</text>
+  <text x="74" y="324" class="mono box-desc" font-size="10.2">:8080  /status  /events  /hud  /pomodoro/start?seconds=N</text>
+
+  <!-- Top Sensors -->
+  <rect x="58" y="122" width="184" height="74" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="74" y="146" class="font box-title">板載 2MP 鏡頭</text>
+  <text x="74" y="165" class="font box-desc">廣角 RGB888 Planar</text>
+  <text x="74" y="182" class="font box-desc">手掌＋21點骨架（不離板）</text>
+
+  <rect x="262" y="122" width="184" height="74" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="278" y="146" class="font box-title">microSD 卡儲存</text>
+  <text x="278" y="165" class="mono box-desc" font-size="10.5">NN_MDL/*.nb  skins/*.rle</text>
+  <text x="278" y="182" class="font box-desc">提示音 MP3 · wifi.cfg</text>
+
+  <!-- Bottom Peripherals -->
+  <rect x="58" y="376" width="124" height="134" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="72" y="400" class="font box-title">ILI9341 TFT</text>
+  <text x="72" y="418" class="mono box-desc" font-size="10">240×320 SPI</text>
+  <text x="72" y="438" class="font box-desc">20 MHz 刷圖</text>
+  <text x="72" y="456" class="font box-desc">4號大字倒數</text>
+  <text x="72" y="474" class="font box-desc">3套水滴皮膚</text>
+  <text x="72" y="492" class="font box-desc" fill="#0369a1">防反白自癒</text>
+
+  <rect x="194" y="376" width="120" height="134" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="208" y="400" class="font box-title">實體按鍵</text>
+  <text x="208" y="418" class="mono box-desc" font-size="10">D1 / D3 10kΩ</text>
+  <text x="208" y="438" class="font box-desc">自適應極性</text>
+  <text x="208" y="456" class="font box-desc">短按：啟停</text>
+  <text x="208" y="474" class="font box-desc">雙擊：骨架窗</text>
+  <text x="208" y="492" class="font box-desc">長按：錄音</text>
+
+  <rect x="326" y="376" width="120" height="134" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="340" y="400" class="font box-title">麥克風 / 喇叭</text>
+  <text x="340" y="418" class="mono box-desc" font-size="10">PAM8403 功放</text>
+  <text x="340" y="438" class="font box-desc">8 kHz WAV</text>
+  <text x="340" y="456" class="font box-desc">RAM 錄音12s</text>
+  <text x="340" y="474" class="font box-desc">按需啟用音訊</text>
+  <text x="340" y="492" class="font box-desc" fill="#0369a1">待機零滴答噪</text>
+
+  <!-- Internal Bus Arrows -->
+  <line x1="150" y1="196" x2="150" y2="230" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <text x="158" y="217" class="font edge-label" fill="#475569">MIPI</text>
+  <line x1="354" y1="196" x2="354" y2="230" stroke="#475569" stroke-width="1.8" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+  <text x="362" y="217" class="font edge-label" fill="#475569">SDIO / FatFS</text>
+
+  <line x1="120" y1="338" x2="120" y2="374" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <text x="126" y="361" class="font edge-label" fill="#475569">SPI</text>
+  <line x1="254" y1="374" x2="254" y2="338" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <text x="260" y="361" class="font edge-label" fill="#475569">GPIO</text>
+  <line x1="386" y1="338" x2="386" y2="374" stroke="#475569" stroke-width="1.8" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+  <text x="392" y="361" class="font edge-label" fill="#475569">ADC/DAC</text>
+
+  <!-- ZONE 2: Local PC Brain -->
+  <rect x="548" y="90" width="542" height="295" rx="16" fill="#ecfdf5" fill-opacity="0.55" stroke="#10b981" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="566" y="79" width="235" height="24" rx="12" fill="#059669"/>
+  <text x="683" y="95" text-anchor="middle" class="font zone-label" fill="#ffffff">本機推論與控制層 · PC Brain</text>
+
+  <!-- FastAPI Brain -->
+  <rect x="576" y="122" width="262" height="142" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="592" y="136" width="136" height="20" rx="10" fill="#d1fae5"/>
+  <text x="660" y="150" text-anchor="middle" class="font chip" fill="#047857">Python FastAPI · :8765</text>
+  <text x="592" y="177" class="font box-title">Brain 中樞服務 (main.py)</text>
+  <text x="592" y="198" class="font box-desc">• 輪詢事件：手勢 / 按鍵 / 錄音</text>
+  <text x="592" y="216" class="font box-desc">• HUD 合成 (RGB565 中文點陣)</text>
+  <text x="592" y="234" class="font box-desc">• FIFO 佇列與同名去重 (dedup)</text>
+  <text x="592" y="252" class="font box-desc">• Edge TTS 語音回覆與保活執行緒</text>
+
+  <!-- Ollama Gemma 4 -->
+  <rect x="866" y="122" width="200" height="142" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="882" y="136" width="122" height="20" rx="10" fill="#d1fae5"/>
+  <text x="943" y="150" text-anchor="middle" class="font chip" fill="#047857">Ollama · :11434</text>
+  <text x="882" y="177" class="font box-title">Gemma 4 E2B</text>
+  <text x="882" y="196" class="mono box-desc" font-size="10.2">shuidi-gemma4-cpu</text>
+  <text x="882" y="216" class="font box-desc">num_gpu=0 · ctx=1024</text>
+  <text x="882" y="234" class="font box-desc">keep_alive: -1 常駐</text>
+  <text x="882" y="252" class="font box-desc" fill="#047857" font-weight="700">音訊推論 2.16–2.27s</text>
+
+  <!-- SQLite + Skins + Launcher -->
+  <rect x="576" y="294" width="154" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="592" y="319" class="font box-title">SQLite 資料庫</text>
+  <text x="592" y="338" class="font box-desc">FIFO 待辦 · 草稿冪等</text>
+  <text x="592" y="354" class="font box-desc">事件紀錄與設定檔</text>
+
+  <rect x="744" y="294" width="154" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="760" y="319" class="font box-title">皮膚與語音模組</text>
+  <text x="760" y="338" class="font box-desc">3套 RGB565 RLE 皮膚</text>
+  <text x="760" y="354" class="font box-desc">zh-TW HsiaoChen TTS</text>
+
+  <rect x="912" y="294" width="154" height="68" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="928" y="319" class="font box-title">桌面啟動器</text>
+  <text x="928" y="338" class="font box-desc">自動選可用 Port</text>
+  <text x="928" y="354" class="font box-desc">區網掃描板子 IP</text>
+
+  <!-- PC Internal Arrows -->
+  <line x1="838" y1="193" x2="864" y2="193" stroke="#059669" stroke-width="2.2" marker-start="url(#arrowGreen)" marker-end="url(#arrowGreen)"/>
+  <text x="851" y="182" text-anchor="middle" class="font edge-label" fill="#047857">HTTP</text>
+  <line x1="653" y1="264" x2="653" y2="292" stroke="#475569" stroke-width="1.8" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+  <line x1="782" y1="264" x2="821" y2="292" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <line x1="948" y1="292" x2="782" y2="264" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowSlate)"/>
+
+  <!-- ZONE 3: User Facing & Remote -->
+  <rect x="548" y="422" width="542" height="113" rx="16" fill="#fef3c7" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <rect x="566" y="411" width="180" height="24" rx="12" fill="#d97706"/>
+  <text x="656" y="427" text-anchor="middle" class="font zone-label" fill="#ffffff">遠端提醒與網頁主控</text>
+
+  <rect x="576" y="447" width="242" height="68" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="592" y="472" class="font box-title">Web 控制台（選用輔助）</text>
+  <text x="592" y="492" class="font box-desc">換膚 · 設定參數 · 檢視待辦與日誌</text>
+
+  <rect x="836" y="447" width="230" height="68" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="852" y="472" class="font box-title">ntfy 手機鎖屏推播</text>
+  <text x="852" y="492" class="font box-desc">暫停滿 5 / 10 分鐘溫和提醒回來專注</text>
+
+  <!-- Cross-zone Wi-Fi Link -->
+  <path d="M 446 270 C 500 270, 500 176, 574 176" fill="none" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arrowBlue)"/>
+  <rect x="462" y="182" width="102" height="44" rx="8" fill="#ffffff" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="513" y="200" text-anchor="middle" class="font edge-label" fill="#0369a1">手勢 / 按鍵事件</text>
+  <text x="513" y="216" text-anchor="middle" class="font box-desc" font-size="10">latest.wav 錄音</text>
+
+  <path d="M 574 222 C 500 222, 500 302, 446 302" fill="none" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arrowBlue)"/>
+  <rect x="462" y="280" width="102" height="44" rx="8" fill="#ffffff" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="513" y="298" text-anchor="middle" class="font edge-label" fill="#0369a1">HUD / TTS 回送</text>
+  <text x="513" y="314" text-anchor="middle" class="font box-desc" font-size="10">倒數 seconds 指令</text>
+
+  <!-- Brain -> Web / ntfy -->
+  <path d="M 697 362 L 697 445" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+  <path d="M 821 264 C 895 270, 951 395, 951 445" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowAmber)"/>
+  <text x="975" y="405" class="font edge-label" fill="#b45309">HTTPS JSON</text>
+
+  <!-- Footer Note -->
+  <rect x="30" y="556" width="1060" height="42" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="50" y="582" class="font box-desc" font-size="11.5">
+    <tspan font-weight="700" fill="#0f172a">隱私與架構重點：</tspan>
+    鏡頭畫面預設僅在 AMB82-mini 板端 NPU 完成手勢推論，不持續上傳 PC；教授已確認採用本機 Ollama 相容 <tspan class="mono">:11434</tspan> 介面，未來可零改韌體對接 Android 裝置端 Gemma 4。
+  </text>
+</svg>

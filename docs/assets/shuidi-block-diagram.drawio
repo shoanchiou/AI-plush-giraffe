@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" modified="2026-12-28T02:05:00.000Z" agent="Shuidi Report" version="24.7.17" type="device">
+  <diagram id="shuidi-block" name="水滴斷點2.0系統方塊圖">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Zone: Edge Hardware -->
+        <mxCell id="z_edge" value="邊緣硬體層 · AMB82-mini (影像不離板)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;dashed=1;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#0369a1;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="430" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="cam" value="板載 2MP 鏡頭&#xa;RGB888 Planar&#xa;手掌 + 21點骨架" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=12;" vertex="1" parent="z_edge">
+          <mxGeometry x="30" y="50" width="170" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sd" value="microSD 卡&#xa;NN_MDL/*.nb&#xa;skins/*.rle · MP3 · wifi.cfg" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=12;" vertex="1" parent="z_edge">
+          <mxGeometry x="230" y="50" width="170" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="mcu" value="AMB82-mini (RTL8735B)&#xa;0.4 TOPS NPU 常駐 gesture&#xa;1Hz 番茄鐘重繪 · HTTP :8080" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0284c7;strokeWidth=2;fontStyle=1;fontSize=13;" vertex="1" parent="z_edge">
+          <mxGeometry x="30" y="175" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="tft" value="ILI9341 TFT&#xa;240×320 SPI 20MHz&#xa;大字倒數 / 3套皮膚&#xa;防反白自癒" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=11.5;" vertex="1" parent="z_edge">
+          <mxGeometry x="25" y="330" width="118" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="btn" value="實體按鍵&#xa;D1/D3 自適應極性&#xa;短按: 啟停&#xa;雙擊: 骨架窗 / 長按: 錄音" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=11.5;" vertex="1" parent="z_edge">
+          <mxGeometry x="156" y="330" width="118" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="aud" value="麥克風 / 喇叭&#xa;PAM8403 功放&#xa;8kHz WAV 錄音&#xa;按需啟用免滴答噪" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=11.5;" vertex="1" parent="z_edge">
+          <mxGeometry x="287" y="330" width="118" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Zone: PC Brain -->
+        <mxCell id="z_pc" value="本機推論與控制層 · PC Brain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;dashed=1;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#047857;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="560" y="60" width="520" height="310" as="geometry" />
+        </mxCell>
+        <mxCell id="brain" value="Python FastAPI (:8765)&#xa;事件輪詢 · HUD 合成&#xa;FIFO 待辦去重 · Edge TTS&#xa;桌面啟動器自動配 Port" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#059669;strokeWidth=2;fontStyle=1;fontSize=12.5;" vertex="1" parent="z_pc">
+          <mxGeometry x="30" y="55" width="225" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ollama" value="Ollama Gemma 4 (:11434)&#xa;shuidi-gemma4-cpu&#xa;num_gpu=0 · ctx=1024&#xa;keep_alive: -1 (2.16–2.27s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#059669;strokeWidth=2;fontStyle=1;fontSize=12.5;" vertex="1" parent="z_pc">
+          <mxGeometry x="290" y="55" width="205" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="SQLite 資料庫&#xa;FIFO 佇列 · 草稿冪等&#xa;事件與設定紀錄" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=12;" vertex="1" parent="z_pc">
+          <mxGeometry x="30" y="210" width="225" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="skins" value="皮膚與語音資產&#xa;3套 7表情 RLE 皮膚&#xa;zh-TW-HsiaoChenNeural" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;fontSize=12;" vertex="1" parent="z_pc">
+          <mxGeometry x="290" y="210" width="205" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Zone: Remote -->
+        <mxCell id="z_rem" value="遠端提醒與網頁輔助" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;dashed=1;verticalAlign=top;fontStyle=1;fontSize=13;fontColor=#b45309;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="560" y="405" width="520" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="Web 主控台&#xa;換膚 · 參數 · 狀態監控" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.5;fontSize=12;" vertex="1" parent="z_rem">
+          <mxGeometry x="30" y="40" width="225" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="ntfy" value="ntfy 手機鎖屏推播&#xa;暫停 5 / 10 分鐘溫和提醒" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=1.5;fontSize=12;" vertex="1" parent="z_rem">
+          <mxGeometry x="290" y="40" width="205" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" value="MIPI" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1" source="cam" target="mcu"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="SDIO" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="sd" target="mcu"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="SPI" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1" source="mcu" target="tft"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="GPIO" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1" source="btn" target="mcu"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="DAC/ADC" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="mcu" target="aud"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="Wi-Fi HTTP&#xa;事件/WAV ⇄ HUD/倒數" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0284c7;strokeWidth=2.5;startArrow=classic;fontColor=#0369a1;fontStyle=1;" edge="1" parent="1" source="mcu" target="brain"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#059669;strokeWidth=2;startArrow=classic;" edge="1" parent="1" source="brain" target="ollama"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;startArrow=classic;" edge="1" parent="1" source="brain" target="db"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#475569;strokeWidth=1.5;" edge="1" parent="1" source="brain" target="skins"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="HTTPS JSON" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d97706;strokeWidth=2;dashed=1;" edge="1" parent="1" source="brain" target="ntfy"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#d97706;strokeWidth=1.8;dashed=1;startArrow=classic;" edge="1" parent="1" source="db" target="web"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
