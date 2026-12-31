@@ -8,13 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("shuidi_report_theme_v1");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Sticky Navigation -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="#s1">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>水滴｜斷點 2.0</span>
       </a>
@@ -29,27 +39,26 @@
         <a href="#s8">08 展示</a>
         <a href="#s9">09 心得</a>
       </nav>
+      <div class="topbar-actions">
+        <button type="button" id="btn-theme" class="btn btn-secondary btn-sm topbar-theme-btn" aria-label="切換深淺色模式" aria-pressed="false" title="切換深色／淺色模式">🌙 深色</button>
+        <button type="button" id="btn-print" class="btn btn-secondary btn-sm topbar-print-btn" title="列印或另存 PDF">🖨️ 存成 PDF</button>
+      </div>
     </div>
+    <div id="read-progress" class="read-progress" aria-hidden="true"></div>
   </header>
 
   <!-- Hero / 01 Topic -->
-  <section id="top" class="hero">
+  <section id="s1" class="hero">
     <div class="container">
       <div class="hero-grid">
         <div>
           <span class="eyebrow"><span class="dot"></span> 01 · 期末實作報告（個人專題）</span>
-          <h1 id="s1">水滴｜<span class="accent">斷點 2.0</span><br />桌面極簡番茄鐘 × Edge AI</h1>
+          <h1>水滴｜<span class="accent">斷點 2.0</span><br />桌面極簡番茄鐘 × Edge AI</h1>
           <p class="hero-lead">
             以 <strong>Realtek AMB82-mini</strong> 板端 0.4 TOPS NPU 常駐處理手勢辨識，
             搭配本機 <strong>Ollama Gemma 4 E2B</strong>（純 CPU 加速優化），
             打造開箱即用、影像不離板、一開口就能設倒數與排待辦的實體桌面專注夥伴。
           </p>
-          <div class="approval-pill">
-            <span>✅</span>
-            <div>
-              <strong>推論架構已獲教授確認：</strong>本專題採用本機 <strong>Ollama 相容 <code>:11434</code> API</strong> 執行 <code>Gemma 4 E2B</code>（正式模型 <code>shuidi-gemma4-cpu</code>），並保留標準 HTTP 介面，未來若接回 Android 裝置端無需修改韌體。
-            </div>
-          </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#s4">查看系統方塊圖</a>
             <a class="btn btn-secondary" href="#s6">直看 6 個關鍵除錯</a>
@@ -57,13 +66,28 @@
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="水滴裝置概念預覽">
-          <div class="hero-screen">
-            <img src="assets/shuidi_3d_focus.png" alt="水滴 3D 專注表情 TFT 畫面" />
-            <div class="hero-screen-hud">
-              <div class="timer">24:58</div>
-              <div class="meta">專注中 · 1 · 寫微積分作業</div>
+        <aside class="hero-card" aria-label="水滴 2.0 互動模擬器">
+          <div class="sim-top-bar">
+            <span id="sim-badge" class="sim-status-pill running">● 專注中</span>
+            <div class="sim-skin-pills" role="group" aria-label="切換模擬器皮膚">
+              <button type="button" class="sim-skin-btn active" data-sim-skin="shuidi_3d">3D</button>
+              <button type="button" class="sim-skin-btn" data-sim-skin="shuidi_flat">Flat</button>
+              <button type="button" class="sim-skin-btn" data-sim-skin="shuidi_pixel">Pixel</button>
             </div>
+          </div>
+          <div id="sim-screen" class="hero-screen">
+            <img id="sim-img" src="assets/shuidi_3d_focus.png" alt="水滴 3D 專注表情 TFT 畫面" />
+            <div class="hero-screen-hud">
+              <div id="sim-timer" class="timer">25:00</div>
+              <div id="sim-meta" class="meta">1 · 寫微積分作業 (+1)</div>
+            </div>
+          </div>
+          <div class="hero-sim-controls" role="group" aria-label="模擬手勢與語音操作">
+            <button type="button" class="sim-btn" data-sim-action="thumbs_up">👍 開始/確認</button>
+            <button type="button" class="sim-btn" data-sim-action="open_palm">✋ 冪等暫停</button>
+            <button type="button" class="sim-btn" data-sim-action="thumbs_down">👎 移出首項</button>
+            <button type="button" class="sim-btn sim-btn-voice" data-sim-action="voice_10s">🎙️ 倒數 10 秒</button>
+            <button type="button" class="sim-btn sim-btn-voice" data-sim-action="voice_todo">🎙️ 新增待辦</button>
           </div>
           <div class="hero-author">電機三A · 邱紹安</div>
           <div class="hero-author-sub">學號 <code>01353036</code> · 2026-12-28</div>
@@ -180,13 +204,14 @@
             <button type="button" class="chip-btn" data-skin="shuidi_flat">日系扁平</button>
             <button type="button" class="chip-btn" data-skin="shuidi_pixel">Pixel 復古</button>
           </div>
+          <p id="skin-expr-note" class="skin-expr-note">目前檢視：<strong>idle · 待機</strong> — 開機尚未啟動倒數或完成任務後的預設表情。</p>
         </div>
         <div id="skin-gallery" class="skin-preview-row">
-          <div class="skin-thumb main"><img src="assets/shuidi_3d_idle.png" alt="水滴 3D 待機" /><span>idle · 待機</span></div>
-          <div class="skin-thumb"><img src="assets/shuidi_3d_focus.png" alt="水滴 3D 專注" /><span>focus</span></div>
-          <div class="skin-thumb"><img src="assets/shuidi_3d_listening.png" alt="水滴 3D 聆聽" /><span>listening</span></div>
-          <div class="skin-thumb"><img src="assets/shuidi_3d_happy.png" alt="水滴 3D 開心" /><span>happy</span></div>
-          <div class="skin-thumb"><img src="assets/shuidi_3d_sleepy.png" alt="水滴 3D 休息" /><span>sleepy</span></div>
+          <button type="button" class="skin-thumb main" data-expr="idle" aria-pressed="true"><img src="assets/shuidi_3d_idle.png" alt="水滴 3D 待機" /><span>idle · 待機</span></button>
+          <button type="button" class="skin-thumb" data-expr="focus" aria-pressed="false"><img src="assets/shuidi_3d_focus.png" alt="水滴 3D 專注" /><span>focus</span></button>
+          <button type="button" class="skin-thumb" data-expr="listening" aria-pressed="false"><img src="assets/shuidi_3d_listening.png" alt="水滴 3D 聆聽" /><span>listening</span></button>
+          <button type="button" class="skin-thumb" data-expr="happy" aria-pressed="false"><img src="assets/shuidi_3d_happy.png" alt="水滴 3D 開心" /><span>happy</span></button>
+          <button type="button" class="skin-thumb" data-expr="sleepy" aria-pressed="false"><img src="assets/shuidi_3d_sleepy.png" alt="水滴 3D 休息" /><span>sleepy</span></button>
         </div>
       </div>
     </div>
@@ -203,7 +228,8 @@
         </div>
       </div>
 
-      <figure class="diagram-frame" style="margin:0;">
+      <figure class="diagram-frame" style="margin:0;" role="button" tabindex="0" data-lightbox="assets/system-block-diagram.svg" data-lightbox-title="系統方塊圖：雙層 Edge AI 分工架構" aria-label="放大檢視系統方塊圖">
+        <span class="diagram-zoom-hint">🔍 點擊放大檢視</span>
         <img src="assets/system-block-diagram.svg" alt="水滴｜斷點 2.0 雙層 Edge AI 系統方塊圖" />
       </figure>
 
@@ -287,7 +313,8 @@
       </div>
 
       <div id="tab-flow" class="tab-panel active">
-        <figure class="diagram-frame" style="margin:0;">
+        <figure class="diagram-frame" style="margin:0;" role="button" tabindex="0" data-lightbox="assets/software-flow-diagram.svg" data-lightbox-title="軟體核心運作流程圖" aria-label="放大檢視軟體核心運作流程圖">
+          <span class="diagram-zoom-hint">🔍 點擊放大檢視</span>
           <img src="assets/software-flow-diagram.svg" alt="水滴｜斷點 2.0 軟體核心運作流程圖" />
         </figure>
         <div class="table-wrap" style="margin-top:16px;">
@@ -377,10 +404,17 @@
         </div>
       </div>
 
+      <div class="debug-filter-bar" role="group" aria-label="篩選除錯案例類別">
+        <button type="button" class="chip-btn active" data-filter="all">全部案例 (6)</button>
+        <button type="button" class="chip-btn" data-filter="sdk">韌體與 SDK (2)</button>
+        <button type="button" class="chip-btn" data-filter="ai">AI 推論優化 (1)</button>
+        <button type="button" class="chip-btn" data-filter="hw">硬體與電氣 (3)</button>
+      </div>
+
       <div class="debug-list">
         <!-- Case 1 (open by default) -->
-        <article class="debug-card fixed open">
-          <button type="button" class="debug-head">
+        <article class="debug-card fixed open" data-cat="sdk">
+          <button type="button" class="debug-head" aria-expanded="true">
             <div class="debug-title-wrap">
               <div class="debug-tags">
                 <span class="badge badge-green">已解決 · SDK Bug</span>
@@ -405,8 +439,8 @@
         </article>
 
         <!-- Case 2 (open by default) -->
-        <article class="debug-card fixed open">
-          <button type="button" class="debug-head">
+        <article class="debug-card fixed open" data-cat="ai">
+          <button type="button" class="debug-head" aria-expanded="true">
             <div class="debug-title-wrap">
               <div class="debug-tags">
                 <span class="badge badge-green">已解決 · ~40× 加速</span>
@@ -423,12 +457,17 @@
               <div class="debug-col"><strong>系統根因</strong>筆電 4GB 顯存與桌面軟體競爭導致嚴重換頁抖動（<code>eval</code> 拖到 79–88s）；反觀系統記憶體有 <code>63.6 GB</code>（33 GB 空閒），純 CPU 完全不會抖動。</div>
               <div class="debug-col"><strong>修復與驗證</strong>落地 <code>keep_alive: -1</code> 常駐＋每 3 分鐘保活，並建立共用原權重、零額外磁碟占用的 <code>shuidi-gemma4-cpu</code>（<code>num_gpu=0</code>, <code>num_ctx=1024</code>），釋放約 <strong>2.5 GB 顯存</strong>且辨識 100% 精準。</div>
             </div>
+            <pre class="code-block"><code># Modelfile.shuidi-gemma4-cpu（共用原權重，零額外磁碟占用）
+FROM gemma4:e2b
+<span class="hl-good">PARAMETER num_gpu 0</span>
+<span class="hl-good">PARAMETER num_ctx 1024</span>
+# keep_alive: -1 常駐記憶體，釋放 ~2.5 GB VRAM</code></pre>
           </div>
         </article>
 
         <!-- Case 3 -->
-        <article class="debug-card fixed">
-          <button type="button" class="debug-head">
+        <article class="debug-card fixed" data-cat="hw">
+          <button type="button" class="debug-head" aria-expanded="false">
             <div class="debug-title-wrap">
               <div class="debug-tags">
                 <span class="badge badge-green">已解決 · 硬體極性</span>
@@ -449,8 +488,8 @@
         </article>
 
         <!-- Case 4 -->
-        <article class="debug-card fixed">
-          <button type="button" class="debug-head">
+        <article class="debug-card fixed" data-cat="hw">
+          <button type="button" class="debug-head" aria-expanded="false">
             <div class="debug-title-wrap">
               <div class="debug-tags">
                 <span class="badge badge-green">已解決 · 音訊底噪</span>
@@ -471,8 +510,8 @@
         </article>
 
         <!-- Case 5 -->
-        <article class="debug-card fixed">
-          <button type="button" class="debug-head">
+        <article class="debug-card fixed" data-cat="hw">
+          <button type="button" class="debug-head" aria-expanded="false">
             <div class="debug-title-wrap">
               <div class="debug-tags">
                 <span class="badge badge-green">已解決 · SPI 自癒</span>
@@ -493,8 +532,8 @@
         </article>
 
         <!-- Case 6 -->
-        <article class="debug-card fixed">
-          <button type="button" class="debug-head">
+        <article class="debug-card fixed" data-cat="sdk">
+          <button type="button" class="debug-head" aria-expanded="false">
             <div class="debug-title-wrap">
               <div class="debug-tags">
                 <span class="badge badge-green">已解決 · NPU / 燒錄</span>
@@ -622,7 +661,7 @@
         <div>
           <span class="sec-num">08 · 成果展示（影片與圖片說明）</span>
           <h2>實拍展示位與補拍步驟清單</h2>
-          <p class="section-desc">目前網頁先預留影片與 4 張關鍵實拍圖位置；拍完後上傳 YouTube（不公開）並將照片放進 <code>docs/assets/</code> 即可一鍵替換。</p>
+          <p class="section-desc">圖 4（<code>ntfy</code> 手機推播截圖）已嵌入；其餘影片與 3 張關鍵實拍圖位置已預留，拍完後上傳 YouTube（不公開）並將照片放進 <code>docs/assets/</code> 即可一鍵替換。</p>
         </div>
       </div>
 
@@ -659,42 +698,51 @@
           <h4>21 點手勢骨架驗證小窗實拍</h4>
           <p>拍法：雙擊按鈕打開小窗，同時把你的手（比 <code>👍</code> 或 <code>✋</code>）入鏡與螢幕同框，證明是板端即時 NPU 偵測。</p>
         </div>
-        <div class="shot-slot">
+        <div class="shot-slot filled">
           <div class="slot-top">
-            <span class="badge badge-amber">待補拍 · 圖 4</span>
-            <code style="font-size:11.5px; color:var(--ink-subtle);">assets/photo_ntfy.png</code>
+            <span class="badge badge-green">已實拍 · 圖 4</span>
+            <code style="font-size:11.5px; color:var(--ink-subtle);">assets/photo_ntfy.jpg</code>
           </div>
-          <h4>手機鎖屏 ntfy 暫停提醒截圖</h4>
-          <p>拍法：直接手機截圖，呈現「水滴 ‧ 番茄鐘提醒：休息 5 分鐘到了，回來繼續專注吧！」及下方兩個動作按鈕（記得遮蔽隱私通知）。</p>
+          <div class="shot-media" role="button" tabindex="0" data-lightbox="assets/photo_ntfy.jpg" data-lightbox-title="圖 4：手機端 ntfy 遠端提醒與互動按鈕實拍" aria-label="放大檢視手機端 ntfy 推播截圖">
+            <span class="diagram-zoom-hint">🔍 點擊放大</span>
+            <img src="assets/photo_ntfy.jpg" alt="iPhone ntfy 遠端推播通知與互動按鈕實拍截圖" loading="lazy" />
+          </div>
+          <h4>手機端 ntfy 遠端提醒與互動按鈕實拍</h4>
+          <p>實際於 iPhone ntfy App（<code>ntfy.sh/RealtekAMB32</code>）接收繁體中文推播通知，完整呈現標題、任務續接內容與「+30 分鐘去吃飯」「結束本次專注」兩顆動作按鈕。</p>
         </div>
       </div>
 
-      <!-- Interactive Shooting Steps Checklist -->
-      <div class="checklist-box">
-        <div class="progress-head">
+      <!-- Interactive Shooting Steps Checklist (Collapsible) -->
+      <details class="checklist-box checklist-details">
+        <summary class="checklist-summary">
           <div>
-            <h3 style="margin:0; font-size:16px;">📋 成果展示拍攝步驟檢核表（自動記住勾選進度）</h3>
+            <h3 style="margin:0; font-size:16px;">📋 成果展示拍攝步驟檢核表（點擊展開 · 自動記住勾選進度）</h3>
             <span style="font-size:12.5px; color:var(--ink-subtle);">照順序 15 分鐘即可拍齊所有照片與 60–90 秒 Demo 影片</span>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
             <span id="check-progress-text" class="badge badge-blue">0 / 9 完成（0%）</span>
+            <span class="chev checklist-chev" aria-hidden="true">▼</span>
+          </div>
+        </summary>
+        <div class="checklist-body">
+          <div class="progress-track-row">
+            <div class="progress-track" style="flex:1; margin:0;"><div id="check-progress-bar" class="progress-fill"></div></div>
             <button type="button" id="btn-reset-checks" class="btn btn-secondary btn-sm">重設</button>
           </div>
-        </div>
-        <div class="progress-track"><div id="check-progress-bar" class="progress-fill"></div></div>
 
-        <div class="check-grid">
-          <label class="check-item"><input type="checkbox" data-key="s1" /><div class="check-text"><strong>步驟 1 · 場地與環境就緒</strong><span>桌面收乾淨、開啟「啟動水滴.bat」確認板子與 Ollama 均綠燈上線，背景避免強反光。</span></div></label>
-          <label class="check-item"><input type="checkbox" data-key="s2" /><div class="check-text"><strong>步驟 2 · 拍「圖 1：硬體全貌」</strong><span>水平與 45° 各拍 1 張，帶入板子、TFT 螢幕、按鍵、喇叭與 USB 線路。</span></div></label>
-          <label class="check-item"><input type="checkbox" data-key="s3" /><div class="check-text"><strong>步驟 3 · 拍「圖 2：大字番茄鐘」</strong><span>先用語音新增 2 個不同名稱的待辦（避開同名去重），讓螢幕顯示倒數與 <code>+1</code>。</span></div></label>
-          <label class="check-item"><input type="checkbox" data-key="s4" /><div class="check-text"><strong>步驟 4 · 拍「圖 3：21 點手勢骨架窗」</strong><span>雙擊按鈕叫出驗證小窗，一手比 <code>👍</code> 入鏡對焦螢幕拍下骨架連線。</span></div></label>
-          <label class="check-item"><input type="checkbox" data-key="s5" /><div class="check-text"><strong>步驟 5 · 截「圖 4：手機 ntfy 推播」</strong><span>用測試按鈕或暫停 5 分鐘觸發通知，手機鎖屏截圖（先隱藏個人其他訊息）。</span></div></label>
-          <label class="check-item"><input type="checkbox" data-key="s6" /><div class="check-text"><strong>步驟 6 · 錄影鏡位 A（0–20s）：開場＋語音設倒數</strong><span>橫式錄影，長按按鍵說「倒數 10 秒」，拍下 ~2 秒內立即切換並開始倒數＋TTS 回覆。</span></div></label>
-          <label class="check-item"><input type="checkbox" data-key="s7" /><div class="check-text"><strong>步驟 7 · 錄影鏡位 B（20–45s）：語音新增兩筆 FIFO 待辦</strong><span>分別說兩件不同事情，比 <code>👍</code> 確認排隊，讓畫面呈現第 1 項與 <code>+1</code>。</span></div></label>
-          <label class="check-item"><input type="checkbox" data-key="s8" /><div class="check-text"><strong>步驟 8 · 錄影鏡位 C（45–75s）：三冪等手勢實測</strong><span>依序示範 <code>✋</code> 永遠暫停（連比兩次不會恢復）、<code>👍</code> 繼續、<code>👎</code> 移除最舊第 1 項（記得握緊全指節）。</span></div></label>
-          <label class="check-item"><input type="checkbox" data-key="s9" /><div class="check-text"><strong>步驟 9 · 收尾剪輯與嵌入網頁</strong><span>剪到 60–90 秒加簡短字幕上傳 YouTube（不公開），把照片與網址回填本頁第 08 節並推上 GitHub。</span></div></label>
+          <div class="check-grid">
+            <label class="check-item"><input type="checkbox" data-key="s1" /><div class="check-text"><strong>步驟 1 · 場地與環境就緒</strong><span>桌面收乾淨、開啟「啟動水滴.bat」確認板子與 Ollama 均綠燈上線，背景避免強反光。</span></div></label>
+            <label class="check-item"><input type="checkbox" data-key="s2" /><div class="check-text"><strong>步驟 2 · 拍「圖 1：硬體全貌」</strong><span>水平與 45° 各拍 1 張，帶入板子、TFT 螢幕、按鍵、喇叭與 USB 線路。</span></div></label>
+            <label class="check-item"><input type="checkbox" data-key="s3" /><div class="check-text"><strong>步驟 3 · 拍「圖 2：大字番茄鐘」</strong><span>先用語音新增 2 個不同名稱的待辦（避開同名去重），讓螢幕顯示倒數與 <code>+1</code>。</span></div></label>
+            <label class="check-item"><input type="checkbox" data-key="s4" /><div class="check-text"><strong>步驟 4 · 拍「圖 3：21 點手勢骨架窗」</strong><span>雙擊按鈕叫出驗證小窗，一手比 <code>👍</code> 入鏡對焦螢幕拍下骨架連線。</span></div></label>
+            <label class="check-item"><input type="checkbox" data-key="s5" /><div class="check-text"><strong>步驟 5 · 截「圖 4：手機 ntfy 推播」</strong><span>用測試按鈕或暫停 5 分鐘觸發通知，手機鎖屏截圖（先隱藏個人其他訊息）。</span></div></label>
+            <label class="check-item"><input type="checkbox" data-key="s6" /><div class="check-text"><strong>步驟 6 · 錄影鏡位 A（0–20s）：開場＋語音設倒數</strong><span>橫式錄影，長按按鍵說「倒數 10 秒」，拍下 ~2 秒內立即切換並開始倒數＋TTS 回覆。</span></div></label>
+            <label class="check-item"><input type="checkbox" data-key="s7" /><div class="check-text"><strong>步驟 7 · 錄影鏡位 B（20–45s）：語音新增兩筆 FIFO 待辦</strong><span>分別說兩件不同事情，比 <code>👍</code> 確認排隊，讓畫面呈現第 1 項與 <code>+1</code>。</span></div></label>
+            <label class="check-item"><input type="checkbox" data-key="s8" /><div class="check-text"><strong>步驟 8 · 錄影鏡位 C（45–75s）：三冪等手勢實測</strong><span>依序示範 <code>✋</code> 永遠暫停（連比兩次不會恢復）、<code>👍</code> 繼續、<code>👎</code> 移除最舊第 1 項（記得握緊全指節）。</span></div></label>
+            <label class="check-item"><input type="checkbox" data-key="s9" /><div class="check-text"><strong>步驟 9 · 收尾剪輯與嵌入網頁</strong><span>剪到 60–90 秒加簡短字幕上傳 YouTube（不公開），把照片與網址回填本頁第 08 節並推上 GitHub。</span></div></label>
+          </div>
         </div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -748,6 +796,21 @@
       <a href="https://github.com/shoanchiou/AI-plush-giraffe" target="_blank" rel="noopener">GitHub Repository</a>
     </div>
   </footer>
+
+  <button type="button" id="btn-top" class="btn-top" aria-label="回到頂部" title="回到頂部">↑</button>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lb-title">
+    <div class="lightbox-header">
+      <div id="lb-title" class="lightbox-title">圖表檢視</div>
+      <div class="lightbox-actions">
+        <button type="button" id="lb-zoom" class="btn btn-secondary btn-sm">放大 155%</button>
+        <button type="button" id="lb-close" class="btn btn-secondary btn-sm" aria-label="關閉燈箱">✕ 關閉</button>
+      </div>
+    </div>
+    <div id="lb-body" class="lightbox-body">
+      <img id="lb-img" src="" alt="" />
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
