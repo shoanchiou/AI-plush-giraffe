@@ -62,7 +62,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#s4">查看系統方塊圖</a>
             <a class="btn btn-secondary" href="#s6">直看 6 個關鍵除錯</a>
-            <a class="btn btn-secondary" href="#s8">成果展示與拍攝清單</a>
+            <a class="btn btn-secondary" href="#s8">查看實機推播截圖</a>
           </div>
         </div>
 
@@ -183,7 +183,7 @@
         <article class="card">
           <div class="card-icon">🔘</div>
           <h3>單鍵三用與可切換皮膚</h3>
-          <p>實體藍色按鍵支援<strong>短按 1 下</strong>啟停番茄鐘、<strong>雙擊</strong>重播待確認草稿語音或開關 21 點手勢骨架驗證小窗、<strong>長按</strong>錄音（最長 12 秒）；並內建 3 套 × 7 表情無線切換皮膚。</p>
+          <p>實體藍色按鍵支援<strong>短按 1 下</strong>啟停番茄鐘、<strong>雙擊</strong>重播待確認草稿語音或開關 21 點手勢骨架驗證小窗、<strong>長按</strong>錄音（最長 12 秒）；並內建 3 套 × 7 表情無線切換皮膚（下方展示 5 種代表表情）。</p>
         </article>
 
         <article class="card">
@@ -198,7 +198,7 @@
         <div>
           <span class="badge badge-blue">互動預覽 · TFT 實體尺寸資產（240×320 RGB565 RLE）</span>
           <h3 style="margin-top:10px;">水滴原創角色 · 三套可無線切換皮膚</h3>
-          <p id="skin-desc">3D 盲盒治癒風（目前板端預設）：搭配 focus、listening、happy、sleepy 等 7 種狀態表情，轉為 240×320 RGB565 RLE 存放於 microSD 卡 <code>skins/shuidi_3d/</code>。</p>
+          <p id="skin-desc">3D 盲盒治癒風（目前板端預設）：板端共支援 7 種狀態表情（含 thinking、phone_alert），轉為 240×320 RGB565 RLE 存放於 microSD 卡 <code>skins/shuidi_3d/</code>；右側預覽其中 5 種代表表情。</p>
           <div class="skin-tabs" role="tablist" aria-label="切換水滴皮膚風格">
             <button type="button" class="chip-btn active" data-skin="shuidi_3d">3D 盲盒（預設）</button>
             <button type="button" class="chip-btn" data-skin="shuidi_flat">日系扁平</button>
@@ -582,21 +582,21 @@ FROM gemma4:e2b
         <div class="bar-row">
           <div class="bar-label">GPU 閒置冷卸載重載<small>預設 5 分鐘卸載模型</small></div>
           <div class="bar-track"><div class="bar-fill warn" style="--target-w: 44%;"></div></div>
-          <div class="bar-val">38.80 s</div>
+          <div class="bar-val">38.8 s</div>
         </div>
         <div class="bar-row">
           <div class="bar-label">純 CPU 冷載入<small>shuidi-gemma4-cpu 啟動一次</small></div>
-          <div class="bar-track"><div class="bar-fill warn" style="--target-w: 13%;"></div></div>
-          <div class="bar-val">10.50 s</div>
+          <div class="bar-track"><div class="bar-fill warn" style="--target-w: 12%;"></div></div>
+          <div class="bar-val">10.5 s</div>
         </div>
         <div class="bar-row">
           <div class="bar-label">純 CPU 熱機文字<small>num_gpu=0 · ctx=1024 · 13.0 t/s</small></div>
-          <div class="bar-track"><div class="bar-fill good" style="--target-w: 4.5%;"></div></div>
+          <div class="bar-track"><div class="bar-fill good" style="--target-w: 3.5%;"></div></div>
           <div class="bar-val">3.12 s</div>
         </div>
         <div class="bar-row">
           <div class="bar-label">純 CPU 熱機音訊 ★<small>正式上線設定（快約 40×）</small></div>
-          <div class="bar-track"><div class="bar-fill good" style="--target-w: 3.2%;"></div></div>
+          <div class="bar-track"><div class="bar-fill good" style="--target-w: 2.6%;"></div></div>
           <div class="bar-val">2.27 s</div>
         </div>
       </div>
@@ -620,7 +620,7 @@ FROM gemma4:e2b
             </tr>
             <tr>
               <td><strong>Live Gemma 4 口令解析</strong></td>
-              <td>實測「倒數 10 秒」「1 分 30 秒」「讀微積分 40 分鐘」「寫功課」「做完了」</td>
+              <td>於 <code>gemma4:e2b</code> 實測「倒數 10 秒」「1 分 30 秒」「讀微積分 40 分鐘」「寫功課」「做完了」（與純 CPU 版共用同一組權重）</td>
               <td><code>5 / 5</code> 意圖與參數全數命中</td>
               <td><span class="badge badge-green">PASS</span></td>
             </tr>
@@ -643,9 +643,9 @@ FROM gemma4:e2b
               <td><span class="badge badge-green">PASS</span></td>
             </tr>
             <tr>
-              <td><strong>ntfy 暫停推播</strong></td>
-              <td>UTF-8 JSON 發送 5 / 10 分鐘暫停提醒與互動按鈕至手機</td>
-              <td>繁中標題／按鈕一次接收成功</td>
+              <td><strong>ntfy 手機推播</strong></td>
+              <td>UTF-8 JSON 發送繁中標題與互動按鈕至手機 App；並於設定檔驗證暫停 5 / 10 分鐘新版提醒文案輸出</td>
+              <td>手機實收成功（舊版召回文案截圖見第 08 節）</td>
               <td><span class="badge badge-green">PASS</span></td>
             </tr>
           </tbody>
@@ -654,95 +654,41 @@ FROM gemma4:e2b
     </div>
   </section>
 
-  <!-- 08 Showcase + Shooting Checklist -->
+  <!-- 08 Showcase -->
   <section id="s8" class="section section-alt">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="sec-num">08 · 成果展示（影片與圖片說明）</span>
-          <h2>實拍展示位與補拍步驟清單</h2>
-          <p class="section-desc">圖 4（<code>ntfy</code> 手機推播截圖）已嵌入；其餘影片與 3 張關鍵實拍圖位置已預留，拍完後上傳 YouTube（不公開）並將照片放進 <code>docs/assets/</code> 即可一鍵替換。</p>
+          <span class="sec-num">08 · 成果展示（已實拍內容）</span>
+          <h2>手機端 ntfy 遠端推播實機截圖</h2>
+          <p class="section-desc">實際於 iPhone 端接收繁體中文推播與互動按鈕之實機截圖驗證。</p>
         </div>
       </div>
 
-      <!-- Video Placeholder -->
-      <div class="video-slot">
-        <div class="play-icon">▶</div>
-        <h3>待嵌入：60–90 秒實機 Demo 影片</h3>
-        <p>建議上傳至 YouTube 設為「不公開」後，在此處貼上 <code>&lt;iframe&gt;</code> 嵌入碼（避免 GitHub 倉庫塞入大體積影片檔）。影片重點：開機 4 號大字倒數 → 長按語音「倒數 10 秒」→ <code>✋</code> 暫停 / <code>👍</code> 繼續 / <code>👎</code> 刪首筆 → 雙擊開 21 點手勢骨架。</p>
-      </div>
-
-      <!-- 4 Photo Placeholders -->
-      <div class="grid-2">
-        <div class="shot-slot">
+      <div class="card" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:center;">
+        <div class="shot-slot filled" style="margin:0; border:0; padding:0; background:transparent; box-shadow:none;">
           <div class="slot-top">
-            <span class="badge badge-amber">待補拍 · 圖 1</span>
-            <code style="font-size:11.5px; color:var(--ink-subtle);">assets/photo_hardware.jpg</code>
-          </div>
-          <h4>硬體全貌與接線俯視照</h4>
-          <p>拍法：45° 斜拍或垂直俯拍，確保看清楚 AMB82-mini、ILI9341 螢幕、藍色按鍵＋10kΩ 電阻、PAM8403 喇叭的整體桌面擺設與整潔度。</p>
-        </div>
-        <div class="shot-slot">
-          <div class="slot-top">
-            <span class="badge badge-amber">待補拍 · 圖 2</span>
-            <code style="font-size:11.5px; color:var(--ink-subtle);">assets/photo_pomo_hud.jpg</code>
-          </div>
-          <h4>螢幕特寫：4 號大字番茄鐘與 FIFO 待辦</h4>
-          <p>拍法：螢幕亮起「專注中」與大字 <code>MM:SS</code>，下方顯示 1–2 筆中文待辦（如「寫英文作業 +1」）；關掉室內強反光，直對鏡頭對焦。</p>
-        </div>
-        <div class="shot-slot">
-          <div class="slot-top">
-            <span class="badge badge-amber">待補拍 · 圖 3</span>
-            <code style="font-size:11.5px; color:var(--ink-subtle);">assets/photo_skeleton.jpg</code>
-          </div>
-          <h4>21 點手勢骨架驗證小窗實拍</h4>
-          <p>拍法：雙擊按鈕打開小窗，同時把你的手（比 <code>👍</code> 或 <code>✋</code>）入鏡與螢幕同框，證明是板端即時 NPU 偵測。</p>
-        </div>
-        <div class="shot-slot filled">
-          <div class="slot-top">
-            <span class="badge badge-green">已實拍 · 圖 4</span>
+            <span class="badge badge-green">已實拍</span>
             <code style="font-size:11.5px; color:var(--ink-subtle);">assets/photo_ntfy.jpg</code>
           </div>
-          <div class="shot-media" role="button" tabindex="0" data-lightbox="assets/photo_ntfy.jpg" data-lightbox-title="圖 4：手機端 ntfy 遠端提醒與互動按鈕實拍" aria-label="放大檢視手機端 ntfy 推播截圖">
+          <div class="shot-media" role="button" tabindex="0" data-lightbox="assets/photo_ntfy.jpg" data-lightbox-title="手機端 ntfy 遠端提醒與互動按鈕實拍" aria-label="放大檢視手機端 ntfy 推播截圖">
             <span class="diagram-zoom-hint">🔍 點擊放大</span>
             <img src="assets/photo_ntfy.jpg" alt="iPhone ntfy 遠端推播通知與互動按鈕實拍截圖" loading="lazy" />
           </div>
-          <h4>手機端 ntfy 遠端提醒與互動按鈕實拍</h4>
-          <p>實際於 iPhone ntfy App（<code>ntfy.sh/RealtekAMB32</code>）接收繁體中文推播通知，完整呈現標題、任務續接內容與「+30 分鐘去吃飯」「結束本次專注」兩顆動作按鈕。</p>
+        </div>
+
+        <div>
+          <h3 style="margin-top:0;">iPhone ntfy App 繁體中文推播與動作按鈕</h3>
+          <p style="color:var(--ink-muted); font-size:14.2px; line-height:1.8;">
+            透過 <code>ntfy.sh</code> 原生 UTF-8 JSON 格式發送通知，避免 HTTP Header 中文亂碼，於手機鎖屏與 App 內正確顯示繁體中文標題、任務續接內容，以及「+30 分鐘去吃飯」「結束本次專注」兩顆動作按鈕。
+          </p>
+          <ul style="margin:12px 0 0; padding-left:20px; color:var(--ink-muted); font-size:13.6px; line-height:1.85;">
+            <li><strong>截圖日期與版本說明：</strong>本張截圖拍攝於 <code>2026/12/28</code>，內容為收斂前的「水滴遠端召回（離席約 1 分鐘）」文案與 <code>2026/12/17</code> 測試通知。</li>
+            <li><strong>最新程式狀態：</strong>後端已更新為極簡番茄鐘的「暫停 5 分鐘／10 分鐘」提醒文案（<code>水滴 ‧ 番茄鐘提醒</code>），並通過設定與輸出檢查。</li>
+            <li><strong>畫面操作：</strong>點擊左側截圖可放大檢視文字與按鈕細節。</li>
+          </ul>
         </div>
       </div>
-
-      <!-- Interactive Shooting Steps Checklist (Collapsible) -->
-      <details class="checklist-box checklist-details">
-        <summary class="checklist-summary">
-          <div>
-            <h3 style="margin:0; font-size:16px;">📋 成果展示拍攝步驟檢核表（點擊展開 · 自動記住勾選進度）</h3>
-            <span style="font-size:12.5px; color:var(--ink-subtle);">照順序 15 分鐘即可拍齊所有照片與 60–90 秒 Demo 影片</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span id="check-progress-text" class="badge badge-blue">0 / 9 完成（0%）</span>
-            <span class="chev checklist-chev" aria-hidden="true">▼</span>
-          </div>
-        </summary>
-        <div class="checklist-body">
-          <div class="progress-track-row">
-            <div class="progress-track" style="flex:1; margin:0;"><div id="check-progress-bar" class="progress-fill"></div></div>
-            <button type="button" id="btn-reset-checks" class="btn btn-secondary btn-sm">重設</button>
-          </div>
-
-          <div class="check-grid">
-            <label class="check-item"><input type="checkbox" data-key="s1" /><div class="check-text"><strong>步驟 1 · 場地與環境就緒</strong><span>桌面收乾淨、開啟「啟動水滴.bat」確認板子與 Ollama 均綠燈上線，背景避免強反光。</span></div></label>
-            <label class="check-item"><input type="checkbox" data-key="s2" /><div class="check-text"><strong>步驟 2 · 拍「圖 1：硬體全貌」</strong><span>水平與 45° 各拍 1 張，帶入板子、TFT 螢幕、按鍵、喇叭與 USB 線路。</span></div></label>
-            <label class="check-item"><input type="checkbox" data-key="s3" /><div class="check-text"><strong>步驟 3 · 拍「圖 2：大字番茄鐘」</strong><span>先用語音新增 2 個不同名稱的待辦（避開同名去重），讓螢幕顯示倒數與 <code>+1</code>。</span></div></label>
-            <label class="check-item"><input type="checkbox" data-key="s4" /><div class="check-text"><strong>步驟 4 · 拍「圖 3：21 點手勢骨架窗」</strong><span>雙擊按鈕叫出驗證小窗，一手比 <code>👍</code> 入鏡對焦螢幕拍下骨架連線。</span></div></label>
-            <label class="check-item"><input type="checkbox" data-key="s5" /><div class="check-text"><strong>步驟 5 · 截「圖 4：手機 ntfy 推播」</strong><span>用測試按鈕或暫停 5 分鐘觸發通知，手機鎖屏截圖（先隱藏個人其他訊息）。</span></div></label>
-            <label class="check-item"><input type="checkbox" data-key="s6" /><div class="check-text"><strong>步驟 6 · 錄影鏡位 A（0–20s）：開場＋語音設倒數</strong><span>橫式錄影，長按按鍵說「倒數 10 秒」，拍下 ~2 秒內立即切換並開始倒數＋TTS 回覆。</span></div></label>
-            <label class="check-item"><input type="checkbox" data-key="s7" /><div class="check-text"><strong>步驟 7 · 錄影鏡位 B（20–45s）：語音新增兩筆 FIFO 待辦</strong><span>分別說兩件不同事情，比 <code>👍</code> 確認排隊，讓畫面呈現第 1 項與 <code>+1</code>。</span></div></label>
-            <label class="check-item"><input type="checkbox" data-key="s8" /><div class="check-text"><strong>步驟 8 · 錄影鏡位 C（45–75s）：三冪等手勢實測</strong><span>依序示範 <code>✋</code> 永遠暫停（連比兩次不會恢復）、<code>👍</code> 繼續、<code>👎</code> 移除最舊第 1 項（記得握緊全指節）。</span></div></label>
-            <label class="check-item"><input type="checkbox" data-key="s9" /><div class="check-text"><strong>步驟 9 · 收尾剪輯與嵌入網頁</strong><span>剪到 60–90 秒加簡短字幕上傳 YouTube（不公開），把照片與網址回填本頁第 08 節並推上 GitHub。</span></div></label>
-          </div>
-        </div>
-      </details>
     </div>
   </section>
 

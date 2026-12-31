@@ -355,11 +355,11 @@
 
   const skinDescs = {
     shuidi_3d:
-      "3D 盲盒治癒風（目前板端預設）：搭配 focus、listening、happy、sleepy 等 7 種狀態表情，轉為 240×320 RGB565 RLE 存放於 microSD 卡 skins/shuidi_3d/。",
+      "3D 盲盒治癒風（目前板端預設）：板端共支援 7 種狀態表情（含 thinking、phone_alert），轉為 240×320 RGB565 RLE 存放於 microSD 卡 skins/shuidi_3d/；右側預覽其中 5 種代表表情。",
     shuidi_flat:
-      "日系扁平貼紙風：高對比色塊在 2.2 吋 TFT 螢幕上清晰度佳，支援同樣 7 種表情狀態，可透過網頁主控台或 /skin/select 即時無線切換。",
+      "日系扁平貼紙風：高對比色塊在 2.2 吋 TFT 螢幕上清晰度佳，板端同樣支援 7 種表情狀態（右側預覽 5 種代表表情），可透過網頁主控台或 /skin/select 即時無線切換。",
     shuidi_pixel:
-      "Pixel 復古夜燈風：柔和像素顆粒與藍光邊緣呼應桌面番茄鐘氛圍；全三套共 21 個 .rle 檔已實測無線推送全數成功（failed=0）。",
+      "Pixel 復古夜燈風：柔和像素顆粒與藍光邊緣呼應桌面番茄鐘氛圍；全三套共 21 個 .rle 檔已實測無線推送全數成功（failed=0），右側預覽 5 種代表表情。",
   };
 
   const skinDesc = document.getElementById("skin-desc");
@@ -524,69 +524,6 @@
       }
     });
   }
-
-  // ---------- Filming Checklist (localStorage) ----------
-  const STORAGE_KEY = "shuidi_report_checklist_v1";
-  const checks = Array.from(document.querySelectorAll(".check-item input[type='checkbox']"));
-  const progressText = document.getElementById("check-progress-text");
-  const progressBar = document.getElementById("check-progress-bar");
-  const resetBtn = document.getElementById("btn-reset-checks");
-
-  let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  } catch (_e) {
-    saved = {};
-  }
-
-  function updateChecklistUI() {
-    let done = 0;
-    checks.forEach((cb) => {
-      const item = cb.closest(".check-item");
-      if (cb.checked) {
-        done += 1;
-        item && item.classList.add("checked");
-      } else {
-        item && item.classList.remove("checked");
-      }
-    });
-    const total = checks.length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
-    if (progressText) progressText.textContent = `${done} / ${total} 完成（${pct}%）`;
-    if (progressBar) progressBar.style.width = `${pct}%`;
-  }
-
-  checks.forEach((cb) => {
-    const key = cb.dataset.key;
-    if (key && saved[key]) cb.checked = true;
-    cb.addEventListener("change", () => {
-      if (key) {
-        saved[key] = cb.checked;
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-        } catch (_e) {
-          // ignore quota issues
-        }
-      }
-      updateChecklistUI();
-    });
-  });
-
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      checks.forEach((cb) => {
-        cb.checked = false;
-      });
-      saved = {};
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (_e) {}
-      updateChecklistUI();
-      showToast("已重設拍攝檢核進度");
-    });
-  }
-
-  updateChecklistUI();
 
   // ---------- Benchmark Bar Animation on Scroll ----------
   const benchSection = document.getElementById("bench-chart");
