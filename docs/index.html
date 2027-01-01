@@ -62,8 +62,13 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#s4">查看系統方塊圖</a>
             <a class="btn btn-secondary" href="#s6">直看 6 個關鍵除錯</a>
-            <a class="btn btn-secondary" href="#s8">查看實機推播截圖</a>
+            <a class="btn btn-secondary" href="#s8-video">觀看實機展示影片</a>
           </div>
+          <a class="hero-video-link" href="https://youtube.com/shorts/2pfMt2quan0" target="_blank" rel="noopener">
+            <span class="hero-video-link-icon" aria-hidden="true">▶</span>
+            <span>直接開啟 YouTube Shorts：人工智慧概論期末演示</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <aside class="hero-card" aria-label="水滴 2.0 互動模擬器">
@@ -660,34 +665,99 @@ FROM gemma4:e2b
       <div class="section-head">
         <div>
           <span class="sec-num">08 · 成果展示（已實拍內容）</span>
-          <h2>手機端 ntfy 遠端推播實機截圖</h2>
-          <p class="section-desc">實際於 iPhone 端接收繁體中文推播與互動按鈕之實機截圖驗證。</p>
+          <h2>實機展示影片與手機推播驗證</h2>
+          <p class="section-desc">收錄 AMB82-mini 實機展示影片（YouTube Shorts）與 iPhone 端 <code>ntfy</code> 繁中推播實機截圖，支援本頁直接播放與外部開啟。</p>
         </div>
       </div>
 
-      <div class="card" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; align-items:center;">
-        <div class="shot-slot filled" style="margin:0; border:0; padding:0; background:transparent; box-shadow:none;">
-          <div class="slot-top">
-            <span class="badge badge-green">已實拍</span>
-            <code style="font-size:11.5px; color:var(--ink-subtle);">assets/photo_ntfy.jpg</code>
+      <div class="showcase-stack">
+        <!-- Video Showcase Card -->
+        <article id="s8-video" class="card video-showcase" aria-labelledby="demo-video-title">
+          <div class="video-stage">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/2pfMt2quan0?rel=0"
+                title="人工智慧概論期末演示 — 水滴｜斷點 2.0 實機展示"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p class="video-print-url">
+              實機展示影片連結：<a href="https://youtube.com/shorts/2pfMt2quan0" target="_blank" rel="noopener">https://youtube.com/shorts/2pfMt2quan0</a>
+            </p>
           </div>
-          <div class="shot-media" role="button" tabindex="0" data-lightbox="assets/photo_ntfy.jpg" data-lightbox-title="手機端 ntfy 遠端提醒與互動按鈕實拍" aria-label="放大檢視手機端 ntfy 推播截圖">
-            <span class="diagram-zoom-hint">🔍 點擊放大</span>
-            <img src="assets/photo_ntfy.jpg" alt="iPhone ntfy 遠端推播通知與互動按鈕實拍截圖" loading="lazy" />
-          </div>
-        </div>
 
-        <div>
-          <h3 style="margin-top:0;">iPhone ntfy App 繁體中文推播與動作按鈕</h3>
-          <p style="color:var(--ink-muted); font-size:14.2px; line-height:1.8;">
-            透過 <code>ntfy.sh</code> 原生 UTF-8 JSON 格式發送通知，避免 HTTP Header 中文亂碼，於手機鎖屏與 App 內正確顯示繁體中文標題、任務續接內容，以及「+30 分鐘去吃飯」「結束本次專注」兩顆動作按鈕。
-          </p>
-          <ul style="margin:12px 0 0; padding-left:20px; color:var(--ink-muted); font-size:13.6px; line-height:1.85;">
-            <li><strong>截圖日期與版本說明：</strong>本張截圖拍攝於 <code>2026/12/28</code>，內容為收斂前的「水滴遠端召回（離席約 1 分鐘）」文案與 <code>2026/12/17</code> 測試通知。</li>
-            <li><strong>最新程式狀態：</strong>後端已更新為極簡番茄鐘的「暫停 5 分鐘／10 分鐘」提醒文案（<code>水滴 ‧ 番茄鐘提醒</code>），並通過設定與輸出檢查。</li>
-            <li><strong>畫面操作：</strong>點擊左側截圖可放大檢視文字與按鈕細節。</li>
-          </ul>
-        </div>
+          <div class="video-details">
+            <div class="showcase-meta-top">
+              <span class="badge badge-green">已實拍</span>
+              <code class="showcase-code">YouTube Shorts · 9:16</code>
+            </div>
+            <h3 id="demo-video-title" class="showcase-title">人工智慧概論期末演示</h3>
+            <p class="showcase-lead">
+              <strong>水滴｜斷點 2.0</strong> 實機運作展示，呈現 AMB82-mini 開發板搭配 TFT 螢幕、手勢辨識與桌面番茄鐘之整合效果。可直接於左側播放器觀看，或點擊下方按鈕切換至 YouTube 頁面。
+            </p>
+
+            <dl class="video-facts">
+              <div class="video-fact-row">
+                <dt>發布頻道</dt>
+                <dd><a href="https://www.youtube.com/@xinyushoan9474" target="_blank" rel="noopener">XinYu Shoan（@xinyushoan9474）↗</a></dd>
+              </div>
+              <div class="video-fact-row">
+                <dt>影片代碼</dt>
+                <dd><code>2pfMt2quan0</code></dd>
+              </div>
+              <div class="video-fact-row">
+                <dt>觀看方式</dt>
+                <dd>內嵌直式播放 · 支援全螢幕 · 保留外部超連結</dd>
+              </div>
+            </dl>
+
+            <div class="video-actions">
+              <a class="btn btn-primary" href="https://youtube.com/shorts/2pfMt2quan0" target="_blank" rel="noopener">
+                <svg class="btn-yt-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+                </svg>
+                <span>在 YouTube Shorts 觀看 ↗</span>
+              </a>
+              <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=2pfMt2quan0" target="_blank" rel="noopener">
+                標準播放器開啟 ↗
+              </a>
+            </div>
+            <p class="video-hint">提示：若校內網路環境阻擋內嵌播放器，或於 PDF 檔案檢視，請直接點選上方超連結觀看。</p>
+          </div>
+        </article>
+
+        <!-- ntfy Screenshot Card -->
+        <article class="card showcase-ntfy">
+          <div class="shot-slot filled showcase-shot">
+            <div class="slot-top">
+              <span class="badge badge-green">已實拍</span>
+              <code class="showcase-code">assets/photo_ntfy.jpg</code>
+            </div>
+            <div class="shot-media" role="button" tabindex="0" data-lightbox="assets/photo_ntfy.jpg" data-lightbox-title="手機端 ntfy 遠端提醒與互動按鈕實拍" aria-label="放大檢視手機端 ntfy 推播截圖">
+              <span class="diagram-zoom-hint">🔍 點擊放大</span>
+              <img src="assets/photo_ntfy.jpg" alt="iPhone ntfy 遠端推播通知與互動按鈕實拍截圖" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="showcase-ntfy-body">
+            <div class="showcase-meta-top">
+              <span class="badge badge-green">已實拍</span>
+              <code class="showcase-code">iPhone · ntfy.sh</code>
+            </div>
+            <h3 class="showcase-title">iPhone ntfy App 繁體中文推播與動作按鈕</h3>
+            <p class="showcase-lead">
+              透過 <code>ntfy.sh</code> 原生 UTF-8 JSON 格式發送通知，避免 HTTP Header 中文亂碼，於手機鎖屏與 App 內正確顯示繁體中文標題、任務續接內容，以及「+30 分鐘去吃飯」「結束本次專注」兩顆動作按鈕。
+            </p>
+            <ul class="showcase-list">
+              <li><strong>截圖日期與版本說明：</strong>本張截圖拍攝於 <code>2026/12/28</code>，內容為收斂前的「水滴遠端召回（離席約 1 分鐘）」文案與 <code>2026/12/17</code> 測試通知。</li>
+              <li><strong>最新程式狀態：</strong>後端已更新為極簡番茄鐘的「暫停 5 分鐘／10 分鐘」提醒文案（<code>水滴 ‧ 番茄鐘提醒</code>），並通過設定與輸出檢查。</li>
+              <li><strong>畫面操作：</strong>點擊左側截圖可放大檢視文字與按鈕細節。</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </div>
   </section>
