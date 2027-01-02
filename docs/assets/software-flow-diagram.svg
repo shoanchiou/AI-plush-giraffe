@@ -49,7 +49,7 @@
 
   <rect x="839" y="119" width="230" height="46" rx="10" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5" filter="url(#sh)"/>
   <text x="954" y="139" text-anchor="middle" class="font node-title">TFT 大字番茄鐘待機</text>
-  <text x="954" y="155" text-anchor="middle" class="font node-desc">Brain 保活載入 shuidi-gemma4-cpu</text>
+  <text x="954" y="155" text-anchor="middle" class="font node-desc">Brain 預載常駐 shuidi-gemma4-cpu</text>
 
   <line x1="233" y1="142" x2="272" y2="142" stroke="#0284c7" stroke-width="2" marker-end="url(#arB)"/>
   <line x1="510" y1="142" x2="549" y2="142" stroke="#0284c7" stroke-width="2" marker-end="url(#arB)"/>
@@ -70,7 +70,7 @@
   <!-- Decision diamond-ish pill -->
   <rect x="486" y="236" width="136" height="62" rx="31" fill="#059669" filter="url(#sh)"/>
   <text x="554" y="263" text-anchor="middle" class="font node-title" fill="#ffffff">intent 分流</text>
-  <text x="554" y="280" text-anchor="middle" class="font node-desc" fill="#d1fae5">時間口令優先</text>
+  <text x="554" y="280" text-anchor="middle" class="font node-desc" fill="#d1fae5">時間指令優先</text>
 
   <!-- Branches -->
   <rect x="668" y="214" width="192" height="44" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
@@ -102,7 +102,7 @@
 
   <rect x="274" y="369" width="242" height="58" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
   <text x="395" y="393" text-anchor="middle" class="font node-title">👍 thumbs_up（開始／確認）</text>
-  <text x="395" y="411" text-anchor="middle" class="font node-desc">有草稿→FIFO 排隊（去重）；否則啟跑</text>
+  <text x="395" y="411" text-anchor="middle" class="font node-desc">有草稿→FIFO 排隊（去重）；否則啟動</text>
 
   <rect x="546" y="369" width="234" height="58" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
   <text x="663" y="393" text-anchor="middle" class="font node-title">✋ open_palm（永遠暫停）</text>

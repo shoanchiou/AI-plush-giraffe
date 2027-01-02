@@ -209,7 +209,7 @@
 
   const skinDescs = {
     shuidi_3d:
-      "3D 盲盒治癒風（目前板端預設）：板端共支援 7 種狀態表情（含 thinking、phone_alert），轉為 240×320 RGB565 RLE 存放於 microSD 卡 skins/shuidi_3d/；下方預覽其中 5 種代表表情。",
+      "3D 盲盒療癒風（目前板端預設）：板端共支援 7 種狀態表情（含 thinking、phone_alert），轉為 240×320 RGB565 RLE 存放於 microSD 卡 skins/shuidi_3d/；下方預覽其中 5 種代表表情。",
     shuidi_flat:
       "日系扁平貼紙風：高對比色塊在 2.2 吋 TFT 螢幕上清晰度佳，板端同樣支援 7 種表情狀態（下方預覽 5 種代表表情），可透過網頁主控台或 /skin/select 即時無線切換。",
     shuidi_pixel:
@@ -503,7 +503,7 @@
   function toggleLightboxZoom() {
     if (!lightbox || !lbZoom) return;
     const zoomed = lightbox.classList.toggle("zoomed");
-    lbZoom.textContent = zoomed ? "適應螢幕" : "放大 155%";
+    lbZoom.textContent = zoomed ? "符合視窗" : "放大 155%";
   }
 
   document.querySelectorAll("[data-lightbox]").forEach((el) => {
