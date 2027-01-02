@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>水滴｜斷點 2.0 — 期末實作報告｜邱紹安、張光信</title>
   <meta name="description" content="AMB82-mini 結合本機 Ollama Gemma 4 之桌面極簡番茄鐘與任務續接夥伴期末實作報告。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2.5C16 2.5 6 13.4 6 20a10 10 0 0 0 20 0c0-6.6-10-17.5-10-17.5Z' fill='url(%23g)'/%3E%3Ccircle cx='12.5' cy='18.5' r='2.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230b5ea8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2.5C16 2.5 6 13.4 6 20a10 10 0 0 0 20 0c0-6.6-10-17.5-10-17.5Z' fill='url(%23g)'/%3E%3Ccircle cx='12.5' cy='18.5' r='2.5' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/fonts/public-sans/font.css" />
   <script>
     (function () {
       try {
@@ -22,6 +23,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#s1">跳至主要內容</a>
+
   <!-- Sticky Navigation -->
   <header class="topbar">
     <div class="container topbar-inner">
@@ -29,850 +32,835 @@
         <span class="brand-dot" aria-hidden="true"></span>
         <span>水滴｜斷點 2.0</span>
       </a>
-      <nav class="nav-links" aria-label="報告章節導覽">
-        <a href="#s1">01 題目</a>
-        <a href="#s2">02 人員</a>
-        <a href="#s3">03 功能</a>
-        <a href="#s4">04 方塊圖</a>
-        <a href="#s5">05 流程</a>
-        <a href="#s6">06 除錯</a>
-        <a href="#s7">07 驗證</a>
-        <a href="#s8">08 展示</a>
-        <a href="#s9">09 心得</a>
-        <a href="#s10">10 銘謝</a>
+      <nav id="site-nav" class="nav-links" aria-label="報告章節導覽">
+        <a href="#s1">題目</a>
+        <a href="#s2">人員</a>
+        <a href="#s3">功能</a>
+        <a href="#s4">方塊圖</a>
+        <a href="#s5">流程</a>
+        <a href="#s6">除錯</a>
+        <a href="#s7">驗證</a>
+        <a href="#s8">展示</a>
+        <a href="#s9">心得</a>
+        <a href="#s10">銘謝</a>
       </nav>
       <div class="topbar-actions">
-        <button type="button" id="btn-theme" class="btn btn-secondary btn-sm topbar-theme-btn" aria-label="切換深淺色模式" aria-pressed="false" title="切換深色／淺色模式">🌙 深色</button>
-        <button type="button" id="btn-print" class="btn btn-secondary btn-sm topbar-print-btn" title="列印或另存 PDF">🖨️ 存成 PDF</button>
+        <button type="button" id="btn-theme" class="btn btn-quiet btn-sm topbar-theme-btn" aria-label="切換深淺色模式" aria-pressed="false" title="切換深色／淺色模式">深色</button>
+        <button type="button" id="btn-print" class="btn btn-quiet btn-sm topbar-print-btn" title="列印或另存 PDF">存成 PDF</button>
+        <button type="button" id="btn-menu" class="btn btn-quiet btn-sm topbar-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟章節目錄">目錄</button>
       </div>
     </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="行動版章節導覽" hidden>
+      <div class="container mobile-drawer-grid">
+        <a href="#s1">題目</a>
+        <a href="#s2">人員</a>
+        <a href="#s3">功能</a>
+        <a href="#s4">方塊圖</a>
+        <a href="#s5">流程</a>
+        <a href="#s6">除錯</a>
+        <a href="#s7">驗證</a>
+        <a href="#s8">展示</a>
+        <a href="#s9">心得</a>
+        <a href="#s10">銘謝</a>
+      </div>
+    </nav>
     <div id="read-progress" class="read-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- Hero / 01 Topic -->
-  <section id="s1" class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow"><span class="dot"></span> 01 · 期末實作報告</span>
-          <h1>水滴｜<span class="accent">斷點 2.0</span><br />桌面極簡番茄鐘 × Edge AI</h1>
+  <main>
+    <!-- Opening / Topic -->
+    <section id="s1" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            水滴｜斷點 2.0
+            <span class="hero-subtitle">桌面極簡番茄鐘與 Edge AI 夥伴</span>
+          </h1>
           <p class="hero-lead">
-            以 <strong>Realtek AMB82-mini</strong> 板端 0.4 TOPS NPU 常駐處理手勢辨識，
-            搭配本機 <strong>Ollama Gemma 4 E2B</strong>（純 CPU 加速優化），
-            打造開箱即用、影像不離板、一開口就能設倒數與排待辦的實體桌面專注夥伴。
+            以 Realtek AMB82-mini 板端 0.4 TOPS NPU 常駐辨識 21 點手勢，搭配本機 Ollama Gemma 4 E2B 純 CPU 推論；影像不離板，按鍵開口即可設定倒數與順序待辦。
           </p>
+          <p class="hero-byline">電機三A 邱紹安 01353036・組員 張光信 01453203・2027-01-03</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#s4">查看系統方塊圖</a>
-            <a class="btn btn-secondary" href="#s6">直看 6 個關鍵除錯</a>
-            <a class="btn btn-secondary" href="#s8-video">觀看實機展示影片</a>
+            <a class="btn btn-primary" href="#s8-video">觀看實機影片</a>
+            <a class="btn btn-secondary" href="#s4">檢視系統方塊圖</a>
           </div>
-          <a class="hero-video-link" href="https://youtube.com/shorts/2pfMt2quan0" target="_blank" rel="noopener">
-            <span class="hero-video-link-icon" aria-hidden="true">▶</span>
-            <span>直接開啟 YouTube Shorts：人工智慧概論期末演示</span>
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
 
-        <aside class="hero-card" aria-label="水滴 2.0 互動模擬器">
-          <div class="sim-top-bar">
-            <span id="sim-badge" class="sim-status-pill running">● 專注中</span>
-            <div class="sim-skin-pills" role="group" aria-label="切換模擬器皮膚">
-              <button type="button" class="sim-skin-btn active" data-sim-skin="shuidi_3d">3D</button>
-              <button type="button" class="sim-skin-btn" data-sim-skin="shuidi_flat">Flat</button>
-              <button type="button" class="sim-skin-btn" data-sim-skin="shuidi_pixel">Pixel</button>
+        <figure class="hero-stage">
+          <div class="device-frame">
+            <div class="device-screen">
+              <img src="assets/shuidi_3d_focus.png" alt="水滴 3D 專注表情 TFT 畫面" />
+            </div>
+            <div class="device-hud">
+              <div class="device-timer">25:00</div>
+              <div class="device-meta">1 · 寫微積分作業</div>
             </div>
           </div>
-          <div id="sim-screen" class="hero-screen">
-            <img id="sim-img" src="assets/shuidi_3d_focus.png" alt="水滴 3D 專注表情 TFT 畫面" />
-            <div class="hero-screen-hud">
-              <div id="sim-timer" class="timer">25:00</div>
-              <div id="sim-meta" class="meta">1 · 寫微積分作業 (+1)</div>
-            </div>
-          </div>
-          <div class="hero-sim-controls" role="group" aria-label="模擬手勢與語音操作">
-            <button type="button" class="sim-btn" data-sim-action="thumbs_up">👍 開始/確認</button>
-            <button type="button" class="sim-btn" data-sim-action="open_palm">✋ 冪等暫停</button>
-            <button type="button" class="sim-btn" data-sim-action="thumbs_down">👎 移出首項</button>
-            <button type="button" class="sim-btn sim-btn-voice" data-sim-action="voice_10s">🎙️ 倒數 10 秒</button>
-            <button type="button" class="sim-btn sim-btn-voice" data-sim-action="voice_todo">🎙️ 新增待辦</button>
-          </div>
-          <div class="hero-author">邱紹安 · 張光信</div>
-          <div class="hero-author-sub"><code>01353036</code> / <code>01453203</code> · 2027-01-03</div>
-        </aside>
+          <figcaption class="hero-caption">
+            240×320 ILI9341 顯示實例・<a href="#s3-workbench">前往互動模擬器</a>
+          </figcaption>
+        </figure>
       </div>
+    </section>
 
-      <div class="kpi-strip">
-        <div class="kpi-card">
-          <div class="kpi-val">~40×</div>
-          <div class="kpi-label">音訊推論加速</div>
-          <div class="kpi-sub">79–88s → 2.16–2.27s（純 CPU）</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">0.4 TOPS</div>
-          <div class="kpi-label">板端常駐 NPU</div>
-          <div class="kpi-sub">21 點手勢骨架 · 影像不離板</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">32%</div>
-          <div class="kpi-label">韌體 Flash 佔用</div>
-          <div class="kpi-sub">5,447,680 bytes · 模型讀 SD 卡</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">7 / 7</div>
-          <div class="kpi-label">冒煙測試全數通過</div>
-          <div class="kpi-sub">含 Live Gemma 5/5 · SHA-256 驗證</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 Author & Environment -->
-  <section id="s2" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">02 · 實作人員與開發環境</span>
-          <h2>基本資訊與軟硬體配置</h2>
+    <!-- Author & Environment -->
+    <section id="s2" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>實作人員與開發環境</h2>
           <p class="section-desc">由邱紹安主導硬體接線、AmebaPro2 韌體開發、Python FastAPI 後端與本機 Gemma 4 推論調優；組員張光信提供情緒價值與精神支持。</p>
         </div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="k">主導實作</div>
+            <div class="v">電機三A · 邱紹安</div>
+            <div class="meta-sub">學號 <code>01353036</code></div>
+          </div>
+          <div class="meta-item">
+            <div class="k">組員</div>
+            <div class="v">張光信</div>
+            <div class="meta-sub">學號 <code>01453203</code></div>
+          </div>
+          <div class="meta-item">
+            <div class="k">硬體平台</div>
+            <div class="v">AMB82-mini + ILI9341</div>
+            <div class="meta-sub">0.4 TOPS NPU・SPI TFT</div>
+          </div>
+          <div class="meta-item">
+            <div class="k">AI 推論環境</div>
+            <div class="v">Ollama shuidi-gemma4-cpu</div>
+            <div class="meta-sub">Gemma 4 E2B（純 CPU 常駐）</div>
+          </div>
+        </div>
       </div>
-      <div class="meta-grid">
-        <div class="meta-item">
-          <div class="k">主導實作</div>
-          <div class="v">電機三A · 邱紹安</div>
-          <div class="meta-sub">學號 <code>01353036</code></div>
-        </div>
-        <div class="meta-item">
-          <div class="k">組員</div>
-          <div class="v">張光信</div>
-          <div class="meta-sub">學號 <code>01453203</code></div>
-        </div>
-        <div class="meta-item">
-          <div class="k">硬體平台</div>
-          <div class="v">AMB82-mini + ILI9341</div>
-          <div class="meta-sub">0.4 TOPS NPU · SPI TFT</div>
-        </div>
-        <div class="meta-item">
-          <div class="k">AI 推論環境</div>
-          <div class="v">Ollama shuidi-gemma4-cpu</div>
-          <div class="meta-sub">Gemma 4 E2B（純 CPU 常駐）</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 03 System Functions -->
-  <section id="s3" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">03 · 系統功能說明</span>
-          <h2>精簡五大核心功能</h2>
+    <!-- System Functions & Unified Workbench -->
+    <section id="s3" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>核心功能</h2>
           <p class="section-desc">依教授期中建議「收斂成單一清楚的桌面產品」，砍除分散注意力的雜項偵測，只留下開箱就能天天用的核心體驗。</p>
         </div>
-      </div>
 
-      <div class="grid-5">
-        <article class="card">
-          <div class="card-icon">⏱️</div>
-          <h3>常駐大字番茄鐘</h3>
-          <p>開機即顯示 4 號大字 <code>MM:SS</code>，由板端硬體 1Hz 本地重繪、不受電腦延遲卡頓影響；支援語音直接設定秒數或分鐘（<code>1–10800s</code>）並立即開始倒數。</p>
-        </article>
+        <div class="feature-grid">
+          <article class="feature-item">
+            <h3>常駐大字番茄鐘</h3>
+            <p>開機即顯示 4 號大字 <code>MM:SS</code>，由板端硬體 1Hz 本地重繪、不受電腦延遲卡頓影響；支援語音直接設定秒數或分鐘（<code>1–10800s</code>）並立即開始倒數。</p>
+          </article>
 
-        <article class="card">
-          <div class="card-icon">🧾</div>
-          <h3>FIFO 待辦與同名去重</h3>
-          <p>從原本難懂的 LIFO 堆疊改為直覺的順序佇列（先進先出）。長按說話「隨記隨有」往後排隊，內建同名去重（<code>dedup</code>）避免誤重複堆積任務。</p>
-        </article>
+          <article class="feature-item">
+            <h3>FIFO 待辦與同名去重</h3>
+            <p>從原本難懂的 LIFO 堆疊改為直覺的順序佇列（先進先出）。長按說話「隨記隨有」往後排隊，內建同名去重（<code>dedup</code>）避免誤重複堆積任務。</p>
+          </article>
 
-        <article class="card">
-          <div class="card-icon">✋</div>
-          <h3>3 冪等手勢互動</h3>
-          <p>常駐 <code>gesture</code> NPU 零切換：<code>👍</code> 開始／繼續／確認入隊、<code>✋</code> 永遠暫停（連比不反向啟動）、<code>👎</code> 取消草稿或移出最舊第 1 項，搭配冷卻＋放手鎖防誤觸。</p>
-        </article>
+          <article class="feature-item">
+            <h3>3 冪等手勢互動</h3>
+            <p>常駐 <code>gesture</code> NPU 零切換：<code>👍</code> 開始／繼續／確認入隊、<code>✋</code> 永遠暫停（連比不反向啟動）、<code>👎</code> 取消草稿或移出最舊第 1 項，搭配冷卻＋放手鎖防誤觸。</p>
+          </article>
 
-        <article class="card">
-          <div class="card-icon">🔘</div>
-          <h3>單鍵三用與可切換皮膚</h3>
-          <p>實體藍色按鍵支援<strong>短按 1 下</strong>啟停番茄鐘、<strong>雙擊</strong>重播待確認草稿語音或開關 21 點手勢骨架驗證小窗、<strong>長按</strong>錄音（最長 12 秒）；並內建 3 套 × 7 表情無線切換皮膚（下方展示 5 種代表表情）。</p>
-        </article>
+          <article class="feature-item">
+            <h3>單鍵三用與可切換皮膚</h3>
+            <p>實體藍色按鍵支援<strong>短按 1 下</strong>啟停番茄鐘、<strong>雙擊</strong>重播待確認草稿語音或開關 21 點手勢骨架驗證小窗、<strong>長按</strong>錄音（最長 12 秒）；內建 3 套 × 7 表情無線切換皮膚。</p>
+          </article>
 
-        <article class="card">
-          <div class="card-icon">🔔</div>
-          <h3>ntfy 手機暫停提醒與可攜啟動器</h3>
-          <p>按下暫停（<code>✋</code>）後若休息超過 <strong>5 分鐘／10 分鐘</strong>，自動發送 UTF-8 中文推播提醒回來專注（附「+30 分鐘」「結束專注」互動按鈕，最多 2 次不洗版）；另有桌面啟動器自動挑選可用 Port 與掃描板子 IP。</p>
-        </article>
-      </div>
+          <article class="feature-item">
+            <h3>ntfy 手機暫停提醒與可攜啟動器</h3>
+            <p>按下暫停（<code>✋</code>）後若休息超過 <strong>5 分鐘／10 分鐘</strong>，自動發送 UTF-8 中文推播提醒回來專注（附「+30 分鐘」「結束專注」互動按鈕，最多 2 次不洗版）；另有桌面啟動器自動挑選可用 Port 與掃描板子 IP。</p>
+          </article>
+        </div>
 
-      <!-- Interactive 3 Skin Preview -->
-      <div class="card skin-box">
-        <div>
-          <span class="badge badge-blue">互動預覽 · TFT 實體尺寸資產（240×320 RGB565 RLE）</span>
-          <h3 style="margin-top:10px;">水滴原創角色 · 三套可無線切換皮膚</h3>
-          <p id="skin-desc">3D 盲盒治癒風（目前板端預設）：板端共支援 7 種狀態表情（含 thinking、phone_alert），轉為 240×320 RGB565 RLE 存放於 microSD 卡 <code>skins/shuidi_3d/</code>；右側預覽其中 5 種代表表情。</p>
-          <div class="skin-tabs" role="tablist" aria-label="切換水滴皮膚風格">
-            <button type="button" class="chip-btn active" data-skin="shuidi_3d">3D 盲盒（預設）</button>
-            <button type="button" class="chip-btn" data-skin="shuidi_flat">日系扁平</button>
-            <button type="button" class="chip-btn" data-skin="shuidi_pixel">Pixel 復古</button>
+        <!-- Unified Interactive Simulator & Proofs Contact Strip -->
+        <div id="s3-workbench" class="workbench">
+          <div class="workbench-head">
+            <h3>互動實機模擬與三套皮膚預覽</h3>
+            <p class="workbench-desc">240×320 RGB565 RLE 板端實機資產，點選皮膚或按鈕即可同步測試狀態機與表情切換。示意狀態供瀏覽器互動體驗，非即時板端連線。</p>
           </div>
-          <p id="skin-expr-note" class="skin-expr-note">目前檢視：<strong>idle · 待機</strong> — 開機尚未啟動倒數或完成任務後的預設表情。</p>
-        </div>
-        <div id="skin-gallery" class="skin-preview-row">
-          <button type="button" class="skin-thumb main" data-expr="idle" aria-pressed="true"><img src="assets/shuidi_3d_idle.png" alt="水滴 3D 待機" /><span>idle · 待機</span></button>
-          <button type="button" class="skin-thumb" data-expr="focus" aria-pressed="false"><img src="assets/shuidi_3d_focus.png" alt="水滴 3D 專注" /><span>focus</span></button>
-          <button type="button" class="skin-thumb" data-expr="listening" aria-pressed="false"><img src="assets/shuidi_3d_listening.png" alt="水滴 3D 聆聽" /><span>listening</span></button>
-          <button type="button" class="skin-thumb" data-expr="happy" aria-pressed="false"><img src="assets/shuidi_3d_happy.png" alt="水滴 3D 開心" /><span>happy</span></button>
-          <button type="button" class="skin-thumb" data-expr="sleepy" aria-pressed="false"><img src="assets/shuidi_3d_sleepy.png" alt="水滴 3D 休息" /><span>sleepy</span></button>
+
+          <div class="workbench-main">
+            <div class="sim-stage">
+              <div id="sim-badge" class="sim-status-pill running">專注中</div>
+              <div id="sim-screen" class="device-frame sim-frame">
+                <div class="device-screen">
+                  <img id="sim-img" src="assets/shuidi_3d_focus.png" alt="水滴 TFT 模擬畫面（shuidi_3d · focus）" />
+                </div>
+                <div class="device-hud">
+                  <div id="sim-timer" class="device-timer">25:00</div>
+                  <div id="sim-meta" class="device-meta">1 · 寫微積分作業 (+1)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-controls-col">
+              <div class="control-block">
+                <div class="control-label">切換皮膚風格（同步更新下方預覽與左側模擬器）</div>
+                <div class="skin-tabs" role="tablist" aria-label="切換水滴皮膚風格">
+                  <button type="button" class="chip-btn active" role="tab" aria-selected="true" data-skin="shuidi_3d">3D 盲盒（預設）</button>
+                  <button type="button" class="chip-btn" role="tab" aria-selected="false" data-skin="shuidi_flat">日系扁平</button>
+                  <button type="button" class="chip-btn" role="tab" aria-selected="false" data-skin="shuidi_pixel">Pixel 復古</button>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <div class="control-label">模擬手勢與語音輸入</div>
+                <div class="sim-actions" role="group" aria-label="模擬手勢與語音操作">
+                  <button type="button" class="sim-btn" data-sim-action="thumbs_up">👍 開始／確認</button>
+                  <button type="button" class="sim-btn" data-sim-action="open_palm">✋ 冪等暫停</button>
+                  <button type="button" class="sim-btn" data-sim-action="thumbs_down">👎 移出首項</button>
+                  <button type="button" class="sim-btn sim-btn-voice" data-sim-action="voice_10s">🎙️ 倒數 10 秒</button>
+                  <button type="button" class="sim-btn sim-btn-voice" data-sim-action="voice_todo">🎙️ 新增待辦</button>
+                </div>
+              </div>
+
+              <p id="skin-desc" class="skin-desc">3D 盲盒治癒風（目前板端預設）：板端共支援 7 種狀態表情（含 thinking、phone_alert），轉為 240×320 RGB565 RLE 存放於 microSD 卡 skins/shuidi_3d/；下方預覽其中 5 種代表表情。</p>
+            </div>
+          </div>
+
+          <div class="proof-area">
+            <div id="skin-gallery" class="proof-strip" role="group" aria-label="選擇預覽表情">
+              <button type="button" class="proof-item main" data-expr="idle" aria-pressed="true">
+                <img src="assets/shuidi_3d_idle.png" alt="水滴 3D 待機" />
+                <span>idle · 待機</span>
+              </button>
+              <button type="button" class="proof-item" data-expr="focus" aria-pressed="false">
+                <img src="assets/shuidi_3d_focus.png" alt="水滴 3D 專注" />
+                <span>focus</span>
+              </button>
+              <button type="button" class="proof-item" data-expr="listening" aria-pressed="false">
+                <img src="assets/shuidi_3d_listening.png" alt="水滴 3D 聆聽" />
+                <span>listening</span>
+              </button>
+              <button type="button" class="proof-item" data-expr="happy" aria-pressed="false">
+                <img src="assets/shuidi_3d_happy.png" alt="水滴 3D 開心" />
+                <span>happy</span>
+              </button>
+              <button type="button" class="proof-item" data-expr="sleepy" aria-pressed="false">
+                <img src="assets/shuidi_3d_sleepy.png" alt="水滴 3D 休息" />
+                <span>sleepy</span>
+              </button>
+            </div>
+            <p id="skin-expr-note" class="skin-expr-note">目前檢視：<strong>idle · 待機</strong> — 開機尚未啟動倒數或完成任務後的預設表情。</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 04 System Block Diagram & Operation -->
-  <section id="s4" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">04 · 系統方塊圖 及 系統運作說明</span>
-          <h2>雙層 Edge AI 分工架構</h2>
+    <!-- System Block Diagram & Operation -->
+    <section id="s4" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>系統方塊圖與運作說明</h2>
           <p class="section-desc">板端專職即時感測、顯示與聲音 I/O；電腦端按需負責 LLM 語音理解、資料庫與遠端通知，兩端僅以區網 HTTP 白名單通訊。</p>
         </div>
+
+        <figure class="diagram-figure">
+          <button type="button" class="diagram-frame" data-lightbox="assets/system-block-diagram.svg" data-lightbox-title="系統方塊圖：雙層 Edge AI 分工架構" aria-label="放大檢視系統方塊圖">
+            <span class="diagram-bar">
+              <span class="diagram-caption">雙層 Edge AI 系統方塊圖</span>
+              <span class="diagram-zoom-hint">放大檢視</span>
+            </span>
+            <span class="diagram-scroll">
+              <img src="assets/system-block-diagram.svg" alt="水滴｜斷點 2.0 雙層 Edge AI 系統方塊圖" />
+            </span>
+          </button>
+        </figure>
+
+        <div class="tool-bar">
+          <div class="tool-pills">
+            <span class="tool-label">可編輯原始檔：</span>
+            <a class="btn btn-secondary btn-sm" href="assets/shuidi-block-diagram.drawio" download>下載 .drawio</a>
+            <button type="button" id="btn-copy-mmd" class="btn btn-secondary btn-sm">複製 Mermaid 碼</button>
+          </div>
+          <div class="tool-pills">
+            <span class="tool-label">繪圖工具：</span>
+            <a class="tool-pill" href="https://app.diagrams.net/" target="_blank" rel="noopener">draw.io ↗</a>
+            <a class="tool-pill" href="https://excalidraw.com/" target="_blank" rel="noopener">Excalidraw ↗</a>
+            <a class="tool-pill" href="https://www.eraser.io/" target="_blank" rel="noopener">Eraser ↗</a>
+            <a class="tool-pill" href="https://mermaid.live/" target="_blank" rel="noopener">Mermaid Live ↗</a>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:24px;">
+          <div class="info-panel">
+            <h3>系統運作說明（4 層資料流）</h3>
+            <ol class="flow-list">
+              <li><strong>板端感知與輸出層：</strong>AMB82-mini 從 microSD 讀取 <code>palm_detection</code> 與 <code>hand_landmark</code> 模型，以 <code>0.4 TOPS</code> NPU 即時辨識 21 點手勢；影像預設留在板內不回傳。</li>
+              <li><strong>區網白名單傳輸層：</strong>板端開放 <code>:8080</code> HTTP 端點，將按鍵、手勢事件與長按錄下的 <code>latest.wav</code> 交給電腦 Brain；電腦再回傳 RGB565 中文 HUD、TTS 音訊或倒數秒數指令。</li>
+              <li><strong>Brain 中樞協調層：</strong>Python FastAPI（<code>:8765</code>）維護 SQLite FIFO 待辦與草稿冪等狀態，合成下方中文 HUD 區塊，並以 <code>keep_alive: -1</code> 維持模型常駐。</li>
+              <li><strong>語意推論與推播層：</strong>純 CPU <code>shuidi-gemma4-cpu</code>（<code>:11434</code>）解析語音輸出單一 JSON；若處於暫停狀態滿 5 / 10 分鐘，透過 <code>ntfy.sh</code> UTF-8 JSON 發送手機鎖屏提醒。</li>
+            </ol>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>模組 / 介面</th>
+                  <th>腳位與關鍵參數</th>
+                  <th>用途說明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ILI9341 TFT</strong></td>
+                  <td><code>DC=D4</code> · <code>RST=D5</code> · <code>CS=SPI_SS</code><br />SPI <code>20 MHz</code></td>
+                  <td>240×320 顯示水滴皮膚、4 號大字倒數、雙緩衝＋防反白自癒</td>
+                </tr>
+                <tr>
+                  <td><strong>藍色實體按鍵</strong></td>
+                  <td><code>D1 (PF6)</code> / <code>D3 (PF8)</code><br />10kΩ 接 <code>3.3V</code>（<code>vdd_pulldown</code>）</td>
+                  <td>短按啟停、雙擊骨架小窗／重播草稿、長按錄音</td>
+                </tr>
+                <tr>
+                  <td><strong>音訊 / 喇叭</strong></td>
+                  <td>PAM8403 功放 · <code>8 kHz</code> PCM</td>
+                  <td>RAM 錄音最長 12s；待機釋放編解碼器消除滴答底噪</td>
+                </tr>
+                <tr>
+                  <td><strong>microSD 卡</strong></td>
+                  <td><code>NN_MDL/*.nb</code> · <code>skins/*.rle</code><br /><code>audio/*.mp3</code> · <code>wifi.cfg</code></td>
+                  <td>免重燒韌體更換 Wi-Fi、無線推送 3 套水滴皮膚</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <figure class="diagram-frame" style="margin:0;" role="button" tabindex="0" data-lightbox="assets/system-block-diagram.svg" data-lightbox-title="系統方塊圖：雙層 Edge AI 分工架構" aria-label="放大檢視系統方塊圖">
-        <span class="diagram-zoom-hint">🔍 點擊放大檢視</span>
-        <img src="assets/system-block-diagram.svg" alt="水滴｜斷點 2.0 雙層 Edge AI 系統方塊圖" />
-      </figure>
-
-      <div class="tool-bar">
-        <div class="tool-pills">
-          <span class="tool-label">可自由編輯原始檔：</span>
-          <a class="btn btn-secondary btn-sm" href="assets/shuidi-block-diagram.drawio" download>⬇ 下載 .drawio</a>
-          <button type="button" id="btn-copy-mmd" class="btn btn-secondary btn-sm">📋 複製 Mermaid 碼</button>
-        </div>
-        <div class="tool-pills">
-          <span class="tool-label">推薦方塊圖網站：</span>
-          <a class="tool-pill" href="https://app.diagrams.net/" target="_blank" rel="noopener">draw.io ↗</a>
-          <a class="tool-pill" href="https://excalidraw.com/" target="_blank" rel="noopener">Excalidraw ↗</a>
-          <a class="tool-pill" href="https://www.eraser.io/" target="_blank" rel="noopener">Eraser ↗</a>
-          <a class="tool-pill" href="https://mermaid.live/" target="_blank" rel="noopener">Mermaid Live ↗</a>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:20px;">
-        <div class="card card-soft">
-          <h3>精簡系統運作說明（4 層資料流）</h3>
-          <ol style="margin:10px 0 0; padding-left:20px; font-size:13.8px; color:var(--ink-muted); line-height:1.85;">
-            <li><strong>板端感知與輸出層：</strong>AMB82-mini 從 microSD 讀取 <code>palm_detection</code> 與 <code>hand_landmark</code> 模型，以 <code>0.4 TOPS</code> NPU 即時辨識 21 點手勢；影像預設留在板內不回傳。</li>
-            <li><strong>區網白名單傳輸層：</strong>板端開放 <code>:8080</code> HTTP 端點，將按鍵、手勢事件與長按錄下的 <code>latest.wav</code> 交給電腦 Brain；電腦再回傳 RGB565 中文 HUD、TTS 音訊或倒數秒數指令。</li>
-            <li><strong>Brain 中樞協調層：</strong>Python FastAPI（<code>:8765</code>）維護 SQLite FIFO 待辦與草稿冪等狀態，合成下方中文 HUD 區塊，並以 <code>keep_alive: -1</code> 維持模型常駐。</li>
-            <li><strong>語意推論與推播層：</strong>純 CPU <code>shuidi-gemma4-cpu</code>（<code>:11434</code>）解析語音輸出單一 JSON；若處於暫停狀態滿 5 / 10 分鐘，透過 <code>ntfy.sh</code> UTF-8 JSON 發送手機鎖屏提醒。</li>
-          </ol>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>模組 / 介面</th>
-                <th>腳位與關鍵參數</th>
-                <th>用途說明</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>ILI9341 TFT</strong></td>
-                <td><code>DC=D4</code> · <code>RST=D5</code> · <code>CS=SPI_SS</code><br />SPI <code>20 MHz</code></td>
-                <td>240×320 顯示水滴皮膚、4 號大字倒數、雙緩衝＋防反白自癒</td>
-              </tr>
-              <tr>
-                <td><strong>藍色實體按鍵</strong></td>
-                <td><code>D1 (PF6)</code> / <code>D3 (PF8)</code><br />10kΩ 接 <code>3.3V</code>（<code>vdd_pulldown</code>）</td>
-                <td>短按啟停、雙擊骨架小窗／重播草稿、長按錄音</td>
-              </tr>
-              <tr>
-                <td><strong>音訊 / 喇叭</strong></td>
-                <td>PAM8403 功放 · <code>8 kHz</code> PCM</td>
-                <td>RAM 錄音最長 12s；待機釋放編解碼器消除滴答底噪</td>
-              </tr>
-              <tr>
-                <td><strong>microSD 卡</strong></td>
-                <td><code>NN_MDL/*.nb</code> · <code>skins/*.rle</code><br /><code>audio/*.mp3</code> · <code>wifi.cfg</code></td>
-                <td>免重燒韌體更換 Wi-Fi、無線推送 3 套水滴皮膚</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05 Software Flow & Design Process -->
-  <section id="s5" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">05 · 軟體流程圖 及 軟體設計流程</span>
-          <h2>核心運作流程 × 精簡 6 階段設計演進</h2>
+    <!-- Software Flow & Design Process -->
+    <section id="s5" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>軟體流程與設計演進</h2>
           <p class="section-desc">將 28 條思考紀錄（T01–T28）精簡濃縮為最關鍵的架構與產品轉折，方便老師一眼抓到設計脈絡。</p>
         </div>
-      </div>
 
-      <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="tab-flow">核心運作流程圖</button>
-        <button type="button" class="tab-btn" data-tab="tab-evo">設計演進時間軸（6 階段精簡）</button>
-      </div>
-
-      <div id="tab-flow" class="tab-panel active">
-        <figure class="diagram-frame" style="margin:0;" role="button" tabindex="0" data-lightbox="assets/software-flow-diagram.svg" data-lightbox-title="軟體核心運作流程圖" aria-label="放大檢視軟體核心運作流程圖">
-          <span class="diagram-zoom-hint">🔍 點擊放大檢視</span>
-          <img src="assets/software-flow-diagram.svg" alt="水滴｜斷點 2.0 軟體核心運作流程圖" />
-        </figure>
-        <div class="table-wrap" style="margin-top:16px;">
-          <table>
-            <thead>
-              <tr>
-                <th>輸入方式</th>
-                <th>動作條件</th>
-                <th>實際行為（單一且可預期）</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>👍 thumbs_up</strong></td>
-                <td>維持 &gt;700ms · 3s 冷卻＋放手鎖</td>
-                <td>有待確認草稿 → 確認加入 FIFO 佇列（同名去重）；否則啟動／繼續番茄鐘</td>
-              </tr>
-              <tr>
-                <td><strong>✋ open_palm</strong></td>
-                <td>維持 &gt;700ms · 冪等不反轉</td>
-                <td>永遠設為「暫停」並開始計算休息時間（滿 5 / 10 分鐘觸發 <code>ntfy</code>）</td>
-              </tr>
-              <tr>
-                <td><strong>👎 thumbs_down</strong></td>
-                <td>維持 &gt;700ms · 3s 冷卻＋放手鎖</td>
-                <td>有草稿 → 取消草稿；無草稿 → 移出佇列最舊的第 1 項</td>
-              </tr>
-              <tr>
-                <td><strong>實體按鍵</strong></td>
-                <td>短按 1 下 / 雙擊 / 長按</td>
-                <td>短按：啟停番茄鐘 · 雙擊：重播草稿語音或開關 21 點手勢骨架窗 · 長按：錄音送 Gemma 4</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="tabs" role="tablist" aria-label="切換流程圖與演進時間軸">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-flow">核心運作流程圖</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-evo">設計演進時間軸（6 階段）</button>
         </div>
-      </div>
 
-      <div id="tab-evo" class="tab-panel">
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-meta"><span>STAGE 01 · T01–T02</span><span>12/10</span></div>
-            <h3>雙層架構定位</h3>
-            <p>棄用效能差的手機模擬器，確立「AMB82-mini 0.4 TOPS NPU 常駐感知 ＋ 本機 Ollama Gemma 4 按需喚醒」分工，並保留標準 API 介面。</p>
-          </div>
-          <div class="tl-item">
-            <div class="tl-meta"><span>STAGE 02 · T03–T05</span><span>12/10</span></div>
-            <h3>原創角色與硬體適配</h3>
-            <p>拿掉長頸鹿改為「水滴」3 套皮膚；建立 Wi-Fi 遠端提醒閉環；破除硬插 <code>D11</code> 盲點，改以自適應極性適配麵包板按鍵。</p>
-          </div>
-          <div class="tl-item alt-amber">
-            <div class="tl-meta"><span>STAGE 03 · T06–T11</span><span>12/11–12</span></div>
-            <h3>底層排錯突破</h3>
-            <p>控制變因抓出官方 <code>WString.cpp</code> 的 <code>strchr</code> Bug；關閉常駐 <code>startMonitor()</code> 消除喇叭滴答噪；解開 <code>RGB888 planar</code> 與 <code>res_cnt=0</code>。</p>
-          </div>
-          <div class="tl-item alt-amber">
-            <div class="tl-meta"><span>STAGE 04 · T12–T19</span><span>12/12</span></div>
-            <h3>顯示自癒與防連觸</h3>
-            <p>導入雙緩衝與防反白自癒（<code>0x20 INVOFF</code>）、硬體 1Hz 本地倒數解耦，並設計「3 秒冷卻＋放手 &gt;350ms 才解鎖」避免手勢反向切換。</p>
-          </div>
-          <div class="tl-item alt-green">
-            <div class="tl-meta"><span>STAGE 05 · T22–T23</span><span>12/27–28</span></div>
-            <h3>極簡產品收斂</h3>
-            <p>依教授回饋砍除多餘模式，定案「常駐大字番茄鐘＋FIFO 待辦＋3 冪等手勢」，並新增 <code>set_timer</code> 語音秒／分倒數口令。</p>
-          </div>
-          <div class="tl-item alt-green">
-            <div class="tl-meta"><span>STAGE 06 · T24–T28</span><span>12/28</span></div>
-            <h3>裸板驗證與 40× 提速</h3>
-            <p>釐清麵包板壓降改採裸板 SHA-256 直刷；將 <code>gemma4:e2b</code> 改切純 CPU <code>shuidi-gemma4-cpu</code> 消除顯存換頁抖動；對齊 <code>ntfy</code> 暫停提醒文案。</p>
+        <div id="tab-flow" class="tab-panel active">
+          <figure class="diagram-figure">
+            <button type="button" class="diagram-frame" data-lightbox="assets/software-flow-diagram.svg" data-lightbox-title="軟體核心運作流程圖" aria-label="放大檢視軟體核心運作流程圖">
+              <span class="diagram-bar">
+                <span class="diagram-caption">軟體核心運作流程圖</span>
+                <span class="diagram-zoom-hint">放大檢視</span>
+              </span>
+              <span class="diagram-scroll">
+                <img src="assets/software-flow-diagram.svg" alt="水滴｜斷點 2.0 軟體核心運作流程圖" />
+              </span>
+            </button>
+          </figure>
+          <div class="table-wrap" style="margin-top:20px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>輸入方式</th>
+                  <th>動作條件</th>
+                  <th>實際行為（單一且可預期）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>👍 thumbs_up</strong></td>
+                  <td>維持 &gt;700ms · 3s 冷卻＋放手鎖</td>
+                  <td>有待確認草稿 → 確認加入 FIFO 佇列（同名去重）；否則啟動／繼續番茄鐘</td>
+                </tr>
+                <tr>
+                  <td><strong>✋ open_palm</strong></td>
+                  <td>維持 &gt;700ms · 冪等不反轉</td>
+                  <td>永遠設為「暫停」並開始計算休息時間（滿 5 / 10 分鐘觸發 <code>ntfy</code>）</td>
+                </tr>
+                <tr>
+                  <td><strong>👎 thumbs_down</strong></td>
+                  <td>維持 &gt;700ms · 3s 冷卻＋放手鎖</td>
+                  <td>有草稿 → 取消草稿；無草稿 → 移出佇列最舊的第 1 項</td>
+                </tr>
+                <tr>
+                  <td><strong>實體按鍵</strong></td>
+                  <td>短按 1 下 / 雙擊 / 長按</td>
+                  <td>短按：啟停番茄鐘 · 雙擊：重播草稿語音或開關 21 點手勢骨架窗 · 長按：錄音送 Gemma 4</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 06 Hardware/Software Integration & Debugging -->
-  <section id="s6" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">06 · 軟硬體整合與除錯</span>
-          <h2>6 個最具工程深度的真實排錯案例</h2>
-          <p class="section-desc">從 SDK 原始碼瑕疵、電源與 SPI 物理層雜訊，到 4GB 顯存換頁造成反直覺延遲——皆附實機控制變因與修復證據。</p>
+        <div id="tab-evo" class="tab-panel">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-meta"><span>STAGE 01 · T01–T02</span><span>12/10</span></div>
+              <h3>雙層架構定位</h3>
+              <p>棄用效能差的手機模擬器，確立「AMB82-mini 0.4 TOPS NPU 常駐感知 ＋ 本機 Ollama Gemma 4 按需喚醒」分工，並保留標準 API 介面。</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-meta"><span>STAGE 02 · T03–T05</span><span>12/10</span></div>
+              <h3>原創角色與硬體適配</h3>
+              <p>拿掉長頸鹿改為「水滴」3 套皮膚；建立 Wi-Fi 遠端提醒閉環；破除硬插 <code>D11</code> 盲點，改以自適應極性適配麵包板按鍵。</p>
+            </div>
+            <div class="tl-item alt-amber">
+              <div class="tl-meta"><span>STAGE 03 · T06–T11</span><span>12/11–12</span></div>
+              <h3>底層排錯突破</h3>
+              <p>控制變因抓出官方 <code>WString.cpp</code> 的 <code>strchr</code> Bug；關閉常駐 <code>startMonitor()</code> 消除喇叭滴答噪；解開 <code>RGB888 planar</code> 與 <code>res_cnt=0</code>。</p>
+            </div>
+            <div class="tl-item alt-amber">
+              <div class="tl-meta"><span>STAGE 04 · T12–T19</span><span>12/12</span></div>
+              <h3>顯示自癒與防連觸</h3>
+              <p>導入雙緩衝與防反白自癒（<code>0x20 INVOFF</code>）、硬體 1Hz 本地倒數解耦，並設計「3 秒冷卻＋放手 &gt;350ms 才解鎖」避免手勢反向切換。</p>
+            </div>
+            <div class="tl-item alt-green">
+              <div class="tl-meta"><span>STAGE 05 · T22–T23</span><span>12/27–28</span></div>
+              <h3>極簡產品收斂</h3>
+              <p>依教授回饋砍除多餘模式，定案「常駐大字番茄鐘＋FIFO 待辦＋3 冪等手勢」，並新增 <code>set_timer</code> 語音秒／分倒數口令。</p>
+            </div>
+            <div class="tl-item alt-green">
+              <div class="tl-meta"><span>STAGE 06 · T24–T28</span><span>12/28</span></div>
+              <h3>裸板驗證與 40× 提速</h3>
+              <p>釐清麵包板壓降改採裸板 SHA-256 直刷；將 <code>gemma4:e2b</code> 改切純 CPU <code>shuidi-gemma4-cpu</code> 消除顯存換頁抖動；對齊 <code>ntfy</code> 暫停提醒文案。</p>
+            </div>
+          </div>
         </div>
-        <div class="debug-controls">
-          <button type="button" id="btn-expand-all" class="btn btn-secondary btn-sm">全部展開</button>
-          <button type="button" id="btn-collapse-all" class="btn btn-secondary btn-sm">全部收合</button>
+      </div>
+    </section>
+
+    <!-- Hardware/Software Integration & Debugging -->
+    <section id="s6" class="section section-alt">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>軟硬體整合與除錯</h2>
+            <p class="section-desc">從 SDK 原始碼瑕疵、電源與 SPI 物理層雜訊，到 4GB 顯存換頁造成反直覺延遲——皆附實機控制變因與修復證據。</p>
+          </div>
+          <div class="debug-controls">
+            <button type="button" id="btn-expand-all" class="btn btn-secondary btn-sm">全部展開</button>
+            <button type="button" id="btn-collapse-all" class="btn btn-secondary btn-sm">全部收合</button>
+          </div>
         </div>
-      </div>
 
-      <div class="debug-filter-bar" role="group" aria-label="篩選除錯案例類別">
-        <button type="button" class="chip-btn active" data-filter="all">全部案例 (6)</button>
-        <button type="button" class="chip-btn" data-filter="sdk">韌體與 SDK (2)</button>
-        <button type="button" class="chip-btn" data-filter="ai">AI 推論優化 (1)</button>
-        <button type="button" class="chip-btn" data-filter="hw">硬體與電氣 (3)</button>
-      </div>
+        <div class="debug-filter-bar" role="group" aria-label="篩選除錯案例類別">
+          <button type="button" class="chip-btn active" data-filter="all">全部案例 (6)</button>
+          <button type="button" class="chip-btn" data-filter="sdk">韌體與 SDK (2)</button>
+          <button type="button" class="chip-btn" data-filter="ai">AI 推論優化 (1)</button>
+          <button type="button" class="chip-btn" data-filter="hw">硬體與電氣 (3)</button>
+        </div>
 
-      <div class="debug-list">
-        <!-- Case 1 (open by default) -->
-        <article class="debug-card fixed open" data-cat="sdk">
-          <button type="button" class="debug-head" aria-expanded="true">
-            <div class="debug-title-wrap">
-              <div class="debug-tags">
-                <span class="badge badge-green">已解決 · SDK Bug</span>
-                <span class="badge badge-blue">WString.cpp</span>
+        <div class="debug-list">
+          <article class="debug-card fixed open" data-cat="sdk">
+            <button type="button" class="debug-head" aria-expanded="true">
+              <span class="debug-title-wrap">
+                <span class="debug-meta">已解決 · SDK Bug · <code>WString.cpp</code></span>
+                <span class="debug-title">無線推送皮膚「1 層全過、2 層全敗」— 抓出官方 Core 底層 Bug</span>
+                <span class="debug-summary"><code>NN_MDL/</code> 與 <code>audio/</code> 上傳正常，但 <code>skins/shuidi_3d/*.rle</code> 全數報 <code>HTTP 500 sd_write_failed</code>。</span>
+              </span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="debug-body">
+              <div class="debug-grid">
+                <div class="debug-col"><strong>排查手法</strong>發送 4-byte 最小測試檔比對 1 層 vs 2 層路徑，並監聽 <code>COM3</code> 抓到 FatFS <code>res=5 (FR_NO_PATH)</code>，排除檔案大小與 8.3 短檔名限制。</div>
+                <div class="debug-col"><strong>底層根因</strong>Realtek <code>AmebaPro2</code> Core <code>4.1.1-build20260922</code> 的 <code>WString.cpp:690</code> 在 <code>lastIndexOf(char)</code> 誤用 <code>strchr</code>（找第一個）而非 <code>strrchr</code>（找最後一個），導致只建立了 <code>skins/</code>。</div>
+                <div class="debug-col"><strong>修復與驗證</strong>應用層改用標準 C 函式 <code>strrchr(relPath.c_str(), '/')</code> 繞過 SDK 瑕疵（跨電腦編譯也免疫）。3 套皮膚共 <strong>21 個 <code>.rle</code> 檔一次上傳成功（<code>failed=0</code>）</strong>。</div>
               </div>
-              <div class="debug-title">1. 無線推送皮膚「1 層全過、2 層全敗」— 抓出官方 Core 底層 Bug</div>
-              <div class="debug-summary"><code>NN_MDL/</code> 與 <code>audio/</code> 上傳正常，但 <code>skins/shuidi_3d/*.rle</code> 全數報 <code>HTTP 500 sd_write_failed</code>。</div>
-            </div>
-            <span class="chev">▼</span>
-          </button>
-          <div class="debug-body">
-            <div class="debug-grid">
-              <div class="debug-col"><strong>排查手法</strong>發送 4-byte 最小測試檔比對 1 層 vs 2 層路徑，並監聽 <code>COM3</code> 抓到 FatFS <code>res=5 (FR_NO_PATH)</code>，排除檔案大小與 8.3 短檔名限制。</div>
-              <div class="debug-col"><strong>底層根因</strong>Realtek <code>AmebaPro2</code> Core <code>4.1.1-build20260922</code> 的 <code>WString.cpp:690</code> 在 <code>lastIndexOf(char)</code> 誤用 <code>strchr</code>（找第一個）而非 <code>strrchr</code>（找最後一個），導致只建立了 <code>skins/</code>。</div>
-              <div class="debug-col"><strong>修復與驗證</strong>應用層改用標準 C 函式 <code>strrchr(relPath.c_str(), '/')</code> 繞過 SDK 瑕疵（跨電腦編譯也免疫）。3 套皮膚共 <strong>21 個 <code>.rle</code> 檔一次上傳成功（<code>failed=0</code>）</strong>。</div>
-            </div>
-            <pre class="code-block"><code>// cores/ambpro2/WString.cpp (官方 SDK L690)
+              <pre class="code-block"><code>// cores/ambpro2/WString.cpp (官方 SDK L690)
 <span class="hl-bad">- char *temp = strchr(buffer, ch);   // 只會找到第一個 '/'</span>
 <span class="hl-good">+ // shuidi_companion.ino 應用層防禦性修正</span>
 <span class="hl-good">+ const char *p = strrchr(relPath.c_str(), '/');</span></code></pre>
-          </div>
-        </article>
+            </div>
+          </article>
 
-        <!-- Case 2 (open by default) -->
-        <article class="debug-card fixed open" data-cat="ai">
-          <button type="button" class="debug-head" aria-expanded="true">
-            <div class="debug-title-wrap">
-              <div class="debug-tags">
-                <span class="badge badge-green">已解決 · ~40× 加速</span>
-                <span class="badge badge-blue">Ollama · VRAM</span>
+          <article class="debug-card fixed open" data-cat="ai">
+            <button type="button" class="debug-head" aria-expanded="true">
+              <span class="debug-title-wrap">
+                <span class="debug-meta">已解決 · 約 40× 加速 · <code>Ollama · VRAM</code></span>
+                <span class="debug-title">語音回應飆到 79–88 秒 — 切純 CPU 反而快約 40 倍</span>
+                <span class="debug-summary">同樣一段真實 <code>latest.wav</code> 音訊，<code>RTX 3050 Ti</code> GPU 耗時 79–88s，切換 <code>shuidi-gemma4-cpu</code> 僅需 <strong>2.16–2.27s</strong>。</span>
+              </span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="debug-body">
+              <div class="debug-grid">
+                <div class="debug-col"><strong>雙層現象</strong>第 1 層是音訊端點 <code>/v1/chat/completions</code> 每次重置駐留回 <code>5m</code>，閒置冷卸載要 24–38.8s；第 2 層是 <code>4.6 GB</code> 模型撞上 <code>4 GB</code> VRAM（佔滿 92%）。</div>
+                <div class="debug-col"><strong>系統根因</strong>筆電 4GB 顯存與桌面軟體競爭導致嚴重換頁抖動（<code>eval</code> 拖到 79–88s）；反觀系統記憶體有 <code>63.6 GB</code>（33 GB 空閒），純 CPU 完全不會抖動。</div>
+                <div class="debug-col"><strong>修復與驗證</strong>落地 <code>keep_alive: -1</code> 常駐＋每 3 分鐘保活，並建立共用原權重、零額外磁碟占用的 <code>shuidi-gemma4-cpu</code>（<code>num_gpu=0</code>, <code>num_ctx=1024</code>），釋放約 <strong>2.5 GB 顯存</strong>且辨識 100% 精準。</div>
               </div>
-              <div class="debug-title">2. 語音回應飆到 79–88 秒 — 切純 CPU 反而快約 40 倍</div>
-              <div class="debug-summary">同樣一段真實 <code>latest.wav</code> 音訊，<code>RTX 3050 Ti</code> GPU 耗時 79–88s，切換 <code>shuidi-gemma4-cpu</code> 僅需 <strong>2.16–2.27s</strong>。</div>
-            </div>
-            <span class="chev">▼</span>
-          </button>
-          <div class="debug-body">
-            <div class="debug-grid">
-              <div class="debug-col"><strong>雙層現象</strong>第 1 層是音訊端點 <code>/v1/chat/completions</code> 每次重置駐留回 <code>5m</code>，閒置冷卸載要 24–38.8s；第 2 層是 <code>4.6 GB</code> 模型撞上 <code>4 GB</code> VRAM（佔滿 92%）。</div>
-              <div class="debug-col"><strong>系統根因</strong>筆電 4GB 顯存與桌面軟體競爭導致嚴重換頁抖動（<code>eval</code> 拖到 79–88s）；反觀系統記憶體有 <code>63.6 GB</code>（33 GB 空閒），純 CPU 完全不會抖動。</div>
-              <div class="debug-col"><strong>修復與驗證</strong>落地 <code>keep_alive: -1</code> 常駐＋每 3 分鐘保活，並建立共用原權重、零額外磁碟占用的 <code>shuidi-gemma4-cpu</code>（<code>num_gpu=0</code>, <code>num_ctx=1024</code>），釋放約 <strong>2.5 GB 顯存</strong>且辨識 100% 精準。</div>
-            </div>
-            <pre class="code-block"><code># Modelfile.shuidi-gemma4-cpu（共用原權重，零額外磁碟占用）
+              <pre class="code-block"><code># Modelfile.shuidi-gemma4-cpu（共用原權重，零額外磁碟占用）
 FROM gemma4:e2b
 <span class="hl-good">PARAMETER num_gpu 0</span>
 <span class="hl-good">PARAMETER num_ctx 1024</span>
 # keep_alive: -1 常駐記憶體，釋放 ~2.5 GB VRAM</code></pre>
-          </div>
-        </article>
+            </div>
+          </article>
 
-        <!-- Case 3 -->
-        <article class="debug-card fixed" data-cat="hw">
-          <button type="button" class="debug-head" aria-expanded="false">
-            <div class="debug-title-wrap">
-              <div class="debug-tags">
-                <span class="badge badge-green">已解決 · 硬體極性</span>
-                <span class="badge badge-blue">button_auto</span>
+          <article class="debug-card fixed" data-cat="hw">
+            <button type="button" class="debug-head" aria-expanded="false">
+              <span class="debug-title-wrap">
+                <span class="debug-meta">已解決 · 硬體極性 · <code>button_auto</code></span>
+                <span class="debug-title">麵包板藍色按鈕完全沒反應（免改線韌體自適應）</span>
+                <span class="debug-summary">沿用範例 <code>INPUT_PULLUP</code> 時數值始終為 <code>HIGH</code>，實拍近照追查後確認是「按下拉高」接法。</span>
+              </span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="debug-body">
+              <div class="debug-grid">
+                <div class="debug-col"><strong>現象</strong>按鍵跨接於 <code>D1 (PF6)</code> 與 <code>D3 (PF8)</code>，一顆 <code>10 kΩ</code> 電阻從 <code>D3</code> 連至 <code>3.3V</code>，用上拉輸入兩側永遠同電位。</div>
+                <div class="debug-col"><strong>解法</strong>改採 <code>vdd_pulldown</code>（<code>INPUT_PULLDOWN</code>），並在開機初始化時自動遮罩靜態已拉高腳位，相容不同按鈕擺放方向。</div>
+                <div class="debug-col"><strong>驗證</strong><code>/btn/diag</code> 顯示 <code>watch_d1=true, watch_d3=false</code>，短按、雙擊與長按錄音皆穩定觸發。</div>
               </div>
-              <div class="debug-title">3. 麵包板藍色按鈕完全沒反應（免改線韌體自適應）</div>
-              <div class="debug-summary">沿用範例 <code>INPUT_PULLUP</code> 時數值始終為 <code>HIGH</code>，實拍近照追查後確認是「按下拉高」接法。</div>
             </div>
-            <span class="chev">▼</span>
-          </button>
-          <div class="debug-body">
-            <div class="debug-grid">
-              <div class="debug-col"><strong>現象</strong>按鍵跨接於 <code>D1 (PF6)</code> 與 <code>D3 (PF8)</code>，一顆 <code>10 kΩ</code> 電阻從 <code>D3</code> 連至 <code>3.3V</code>，用上拉輸入兩側永遠同電位。</div>
-              <div class="debug-col"><strong>解法</strong>改採 <code>vdd_pulldown</code>（<code>INPUT_PULLDOWN</code>），並在開機初始化時自動遮罩靜態已拉高腳位，相容不同按鈕擺放方向。</div>
-              <div class="debug-col"><strong>驗證</strong><code>/btn/diag</code> 顯示 <code>watch_d1=true, watch_d3=false</code>，短按、雙擊與長按錄音皆穩定觸發。</div>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Case 4 -->
-        <article class="debug-card fixed" data-cat="hw">
-          <button type="button" class="debug-head" aria-expanded="false">
-            <div class="debug-title-wrap">
-              <div class="debug-tags">
-                <span class="badge badge-green">已解決 · 音訊底噪</span>
-                <span class="badge badge-blue">PAM8403 · DMA</span>
+          <article class="debug-card fixed" data-cat="hw">
+            <button type="button" class="debug-head" aria-expanded="false">
+              <span class="debug-title-wrap">
+                <span class="debug-meta">已解決 · 音訊底噪 · <code>PAM8403 · DMA</code></span>
+                <span class="debug-title">喇叭待機沙沙聲與規律滴答聲 — 關閉常駐監聽即恢復安靜</span>
+                <span class="debug-summary">原本懷疑純電源紋波，透過重啟壓鍵對照鎖定為韌體常駐 <code>startMonitor()</code> DMA 運作所致。</span>
+              </span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="debug-body">
+              <div class="debug-grid">
+                <div class="debug-col"><strong>排查證據</strong>按住重啟鍵時滴答聲立即消失，開機後再現；追查 <code>audio_pcm.cpp</code> 發現放音／錄音後都會常駐 <code>startMonitor()</code> 回環。</div>
+                <div class="debug-col"><strong>解法</strong>因已改採實體按鍵觸發錄音，移除待機常駐監聽，平時執行 <code>releaseCodec()</code>，只在按住錄音或放音瞬間啟動。</div>
+                <div class="debug-col"><strong>驗證</strong>在<strong>完全未加裝濾波電容</strong>的條件下，喇叭待機立刻恢復安靜。</div>
               </div>
-              <div class="debug-title">4. 喇叭待機沙沙聲與規律滴答聲 — 關閉常駐監聽即恢復安靜</div>
-              <div class="debug-summary">原本懷疑純電源紋波，透過重啟壓鍵對照鎖定為韌體常駐 <code>startMonitor()</code> DMA 運作所致。</div>
             </div>
-            <span class="chev">▼</span>
-          </button>
-          <div class="debug-body">
-            <div class="debug-grid">
-              <div class="debug-col"><strong>排查證據</strong>按住重啟鍵時滴答聲立即消失，開機後再現；追查 <code>audio_pcm.cpp</code> 發現放音／錄音後都會常駐 <code>startMonitor()</code> 回環。</div>
-              <div class="debug-col"><strong>解法</strong>因已改採實體按鍵觸發錄音，移除待機常駐監聽，平時執行 <code>releaseCodec()</code>，只在按住錄音或放音瞬間啟動。</div>
-              <div class="debug-col"><strong>驗證</strong>在<strong>完全未加裝濾波電容</strong>的條件下，喇叭待機立刻恢復安靜。</div>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Case 5 -->
-        <article class="debug-card fixed" data-cat="hw">
-          <button type="button" class="debug-head" aria-expanded="false">
-            <div class="debug-title-wrap">
-              <div class="debug-tags">
-                <span class="badge badge-green">已解決 · SPI 自癒</span>
-                <span class="badge badge-blue">ILI9341</span>
+          <article class="debug-card fixed" data-cat="hw">
+            <button type="button" class="debug-head" aria-expanded="false">
+              <span class="debug-title-wrap">
+                <span class="debug-meta">已解決 · SPI 自癒 · <code>ILI9341</code></span>
+                <span class="debug-title">螢幕運行中突然反白（負片色）— 雜訊誤觸 <code>0x21 INVON</code></span>
+                <span class="debug-summary">用 <code>/snap</code> 確認鏡頭正常後，推導出 SPI 無校驗線材串擾拉低 <code>DC</code> 腳鎖存反白指令的底層機理。</span>
+              </span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="debug-body">
+              <div class="debug-grid">
+                <div class="debug-col"><strong>排查證據</strong>遠端抓取 <code>/snap</code> 亮度正常（<code>luma=100</code>），排除相機過曝與主控當機。</div>
+                <div class="debug-col"><strong>根因機理</strong><code>20 MHz</code> SPI 連續刷圖時若麵包板杜邦線雜訊拉低 <code>DC</code>，像素值 <code>0x21</code> 會被螢幕誤讀為 <code>INVON</code> 並永久鎖存。</div>
+                <div class="debug-col"><strong>解法</strong>在 <code>display_hud.cpp</code> 加入 <code>ensureDisplayNormal()</code>，定期補送 <code>0x20 INVOFF</code>＋<code>0x13 NORON</code>（耗時 <code>&lt;0.01 ms</code>）自癒保護。</div>
               </div>
-              <div class="debug-title">5. 螢幕運行中突然反白（負片色）— 雜訊誤觸 <code>0x21 INVON</code></div>
-              <div class="debug-summary">用 <code>/snap</code> 確認鏡頭正常後，推導出 SPI 無校驗線材串擾拉低 <code>DC</code> 腳鎖存反白指令的底層機理。</div>
             </div>
-            <span class="chev">▼</span>
-          </button>
-          <div class="debug-body">
-            <div class="debug-grid">
-              <div class="debug-col"><strong>排查證據</strong>遠端抓取 <code>/snap</code> 亮度正常（<code>luma=100</code>），排除相機過曝與主控當機。</div>
-              <div class="debug-col"><strong>根因機理</strong><code>20 MHz</code> SPI 連續刷圖時若麵包板杜邦線雜訊拉低 <code>DC</code>，像素值 <code>0x21</code> 會被螢幕誤讀為 <code>INVON</code> 並永久鎖存。</div>
-              <div class="debug-col"><strong>解法</strong>在 <code>display_hud.cpp</code> 加入 <code>ensureDisplayNormal()</code>，定期補送 <code>0x20 INVOFF</code>＋<code>0x13 NORON</code>（耗時 <code>&lt;0.01 ms</code>）自癒保護。</div>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Case 6 -->
-        <article class="debug-card fixed" data-cat="sdk">
-          <button type="button" class="debug-head" aria-expanded="false">
-            <div class="debug-title-wrap">
-              <div class="debug-tags">
-                <span class="badge badge-green">已解決 · NPU / 燒錄</span>
-                <span class="badge badge-blue">RGB888 Planar · SHA-256</span>
+          <article class="debug-card fixed" data-cat="sdk">
+            <button type="button" class="debug-head" aria-expanded="false">
+              <span class="debug-title-wrap">
+                <span class="debug-meta">已解決 · NPU / 燒錄 · <code>RGB888 Planar · SHA-256</code></span>
+                <span class="debug-title">手勢畫面亂碼、<code>res_cnt=0</code> 靜默與麵包板負載壓降燒錄失敗</span>
+                <span class="debug-summary">對齊 <code>RGB888 planar</code> 與手部回呼格式打通 21 點骨架，並以裸板直刷 SHA-256 校驗消除 <code>upload fail</code>。</span>
+              </span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="debug-body">
+              <div class="debug-grid">
+                <div class="debug-col"><strong>手勢陷阱</strong>SDK 影像緩衝為平面式 <code>RGB888 planar</code>（非交錯），且 <code>HAND_LANDMARK_SD</code> 固定將 <code>res_cnt</code> 留為 <code>0</code>，導致先前防呆把 193 次偵測全數攔截。</div>
+                <div class="debug-col"><strong>燒錄壓降</strong>帶麵包板外接負載燒錄時在峰值寫入處壓降掉線；全片擦除正常，排除變磚與壞扇區。</div>
+                <div class="debug-col"><strong>修復驗證</strong>改正解碼後手勢辨識率達 <strong><code>272/303</code>（約 90%）</strong>；改採「全拆外接負載裸板直刷 + <code>uartfwburn.exe -b 1000000 -v pro2</code>」通過 SHA-256 雜湊校驗。</div>
               </div>
-              <div class="debug-title">6. 手勢畫面亂碼、<code>res_cnt=0</code> 靜默與麵包板負載壓降燒錄失敗</div>
-              <div class="debug-summary">對齊 <code>RGB888 planar</code> 與手部回呼格式打通 21 點骨架，並以裸板直刷 SHA-256 校驗消除 <code>upload fail</code>。</div>
             </div>
-            <span class="chev">▼</span>
-          </button>
-          <div class="debug-body">
-            <div class="debug-grid">
-              <div class="debug-col"><strong>手勢陷阱</strong>SDK 影像緩衝為平面式 <code>RGB888 planar</code>（非交錯），且 <code>HAND_LANDMARK_SD</code> 固定將 <code>res_cnt</code> 留為 <code>0</code>，導致先前防呆把 193 次偵測全數攔截。</div>
-              <div class="debug-col"><strong>燒錄壓降</strong>帶麵包板外接負載燒錄時在峰值寫入處壓降掉線；全片擦除正常，排除變磚與壞扇區。</div>
-              <div class="debug-col"><strong>修復驗證</strong>改正解碼後手勢辨識率達 <strong><code>272/303</code>（約 90%）</strong>；改採「全拆外接負載裸板直刷 + <code>uartfwburn.exe -b 1000000 -v pro2</code>」通過 SHA-256 雜湊校驗。</div>
-            </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 07 System Verification -->
-  <section id="s7" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">07 · 系統驗證流程</span>
-          <h2>量化基準測試與驗證矩陣</h2>
+    <!-- System Verification -->
+    <section id="s7" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>系統驗證流程與量化基準</h2>
           <p class="section-desc">從單體自動化測試、Live LLM 準確率、韌體雜湊校驗到端到端延遲量測，確保每個模組都有可核對數據。</p>
         </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-item">
+            <div class="kpi-val">~40×</div>
+            <div class="kpi-label">音訊推論加速</div>
+            <div class="kpi-sub">79–88s → 2.16–2.27s（純 CPU）</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-val">0.4 TOPS</div>
+            <div class="kpi-label">板端常駐 NPU</div>
+            <div class="kpi-sub">21 點手勢骨架 · 影像不離板</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-val">32%</div>
+            <div class="kpi-label">韌體 Flash 佔用</div>
+            <div class="kpi-sub">5,447,680 bytes · 模型讀 SD 卡</div>
+          </div>
+          <div class="kpi-item">
+            <div class="kpi-val">7 / 7</div>
+            <div class="kpi-label">冒煙測試全數通過</div>
+            <div class="kpi-sub">含 Live Gemma 5/5 · SHA-256 驗證</div>
+          </div>
+        </div>
+
+        <div id="bench-chart" class="bench-card">
+          <div class="bench-head">
+            <h3>Ollama Gemma 4 推論延遲實測對照（越短越好）</h3>
+            <span class="bench-env">測試環境：RTX 3050 Ti 4GB VRAM / 63.6 GB RAM · 同一段 <code>latest.wav</code> 音訊</span>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-label">舊版 GPU 音訊<small>4GB VRAM 換頁抖動（最差 88.6s）</small></div>
+            <div class="bar-track"><div class="bar-fill bad" style="--target-w: 100%;"></div></div>
+            <div class="bar-val">88.57 s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">GPU 閒置冷卸載重載<small>預設 5 分鐘卸載模型</small></div>
+            <div class="bar-track"><div class="bar-fill warn" style="--target-w: 44%;"></div></div>
+            <div class="bar-val">38.8 s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">純 CPU 冷載入<small>shuidi-gemma4-cpu 啟動一次</small></div>
+            <div class="bar-track"><div class="bar-fill warn" style="--target-w: 12%;"></div></div>
+            <div class="bar-val">10.5 s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">純 CPU 熱機文字<small>num_gpu=0 · ctx=1024 · 13.0 t/s</small></div>
+            <div class="bar-track"><div class="bar-fill good" style="--target-w: 3.5%;"></div></div>
+            <div class="bar-val">3.12 s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">純 CPU 熱機音訊 ★<small>正式上線設定（快約 40×）</small></div>
+            <div class="bar-track"><div class="bar-fill good" style="--target-w: 2.6%;"></div></div>
+            <div class="bar-val">2.27 s</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:20px;">
+          <table>
+            <thead>
+              <tr>
+                <th>驗證項目</th>
+                <th>測試方法與範圍</th>
+                <th>實測結果</th>
+                <th>狀態</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>後端冒煙測試</strong></td>
+                <td><code>test_smoke.py</code>（提示音、RGB565 RLE 無損往返、HUD 字體、FIFO 去重、草稿冪等、3 冪等手勢、<code>set_timer</code>）</td>
+                <td><code>7 / 7</code> 全數通過（<code>14.260s</code>）</td>
+                <td><span class="status-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>Live Gemma 4 口令解析</strong></td>
+                <td>於 <code>gemma4:e2b</code> 實測「倒數 10 秒」「1 分 30 秒」「讀微積分 40 分鐘」「寫功課」「做完了」（與純 CPU 版共用同一組權重）</td>
+                <td><code>5 / 5</code> 意圖與參數全數命中</td>
+                <td><span class="status-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>韌體編譯與燒錄校驗</strong></td>
+                <td><code>arduino-cli compile</code> ＋ 裸板 <code>uartfwburn.exe -b 1000000 -v pro2</code></td>
+                <td><code>5,447,680 bytes</code>（32%）· 零警告 · SHA-256 <code>hash verify pass</code></td>
+                <td><span class="status-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>手勢 NPU 辨識穩定度</strong></td>
+                <td>修正 <code>RGB888 planar</code> 與 <code>res_cnt=0</code> 後連續實測</td>
+                <td><code>272 / 303</code> 有效（約 <strong>90%</strong>）</td>
+                <td><span class="status-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>皮膚無線部署</strong></td>
+                <td>修正 <code>WString.cpp</code> 問題後推送 <code>shuidi_3d / flat / pixel</code></td>
+                <td>21 個 <code>.rle</code> 檔 <code>uploaded=21, failed=0</code></td>
+                <td><span class="status-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>ntfy 手機推播</strong></td>
+                <td>UTF-8 JSON 發送「暫停 5 / 10 分鐘」繁中提醒文案與互動按鈕至手機 App</td>
+                <td>手機實收成功（<code>2026/12/31</code> 新版提醒截圖見成果展示）</td>
+                <td><span class="status-pass">PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
+    </section>
 
-      <!-- Animated Benchmark Chart -->
-      <div id="bench-chart" class="bench-card" style="margin-bottom:20px;">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
-          <h3 style="margin:0; font-size:16px;">Ollama Gemma 4 推論延遲實測對照（越短越好）</h3>
-          <span style="font-size:12px; color:var(--ink-subtle);">測試環境：RTX 3050 Ti 4GB VRAM / 63.6 GB RAM · 同一段 <code>latest.wav</code> 音訊</span>
-        </div>
-
-        <div class="bar-row">
-          <div class="bar-label">舊版 GPU 音訊<small>4GB VRAM 換頁抖動（最差 88.6s）</small></div>
-          <div class="bar-track"><div class="bar-fill bad" style="--target-w: 100%;"></div></div>
-          <div class="bar-val">88.57 s</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">GPU 閒置冷卸載重載<small>預設 5 分鐘卸載模型</small></div>
-          <div class="bar-track"><div class="bar-fill warn" style="--target-w: 44%;"></div></div>
-          <div class="bar-val">38.8 s</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">純 CPU 冷載入<small>shuidi-gemma4-cpu 啟動一次</small></div>
-          <div class="bar-track"><div class="bar-fill warn" style="--target-w: 12%;"></div></div>
-          <div class="bar-val">10.5 s</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">純 CPU 熱機文字<small>num_gpu=0 · ctx=1024 · 13.0 t/s</small></div>
-          <div class="bar-track"><div class="bar-fill good" style="--target-w: 3.5%;"></div></div>
-          <div class="bar-val">3.12 s</div>
-        </div>
-        <div class="bar-row">
-          <div class="bar-label">純 CPU 熱機音訊 ★<small>正式上線設定（快約 40×）</small></div>
-          <div class="bar-track"><div class="bar-fill good" style="--target-w: 2.6%;"></div></div>
-          <div class="bar-val">2.27 s</div>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>驗證項目</th>
-              <th>測試方法與範圍</th>
-              <th>實測結果</th>
-              <th>狀態</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>後端冒煙測試</strong></td>
-              <td><code>test_smoke.py</code>（提示音、RGB565 RLE 無損往返、HUD 字體、FIFO 去重、草稿冪等、3 冪等手勢、<code>set_timer</code>）</td>
-              <td><code>7 / 7</code> 全數通過（<code>14.260s</code>）</td>
-              <td><span class="badge badge-green">PASS</span></td>
-            </tr>
-            <tr>
-              <td><strong>Live Gemma 4 口令解析</strong></td>
-              <td>於 <code>gemma4:e2b</code> 實測「倒數 10 秒」「1 分 30 秒」「讀微積分 40 分鐘」「寫功課」「做完了」（與純 CPU 版共用同一組權重）</td>
-              <td><code>5 / 5</code> 意圖與參數全數命中</td>
-              <td><span class="badge badge-green">PASS</span></td>
-            </tr>
-            <tr>
-              <td><strong>韌體編譯與燒錄校驗</strong></td>
-              <td><code>arduino-cli compile</code> ＋ 裸板 <code>uartfwburn.exe -b 1000000 -v pro2</code></td>
-              <td><code>5,447,680 bytes</code>（32%）· 零警告 · SHA-256 <code>hash verify pass</code></td>
-              <td><span class="badge badge-green">PASS</span></td>
-            </tr>
-            <tr>
-              <td><strong>手勢 NPU 辨識穩定度</strong></td>
-              <td>修正 <code>RGB888 planar</code> 與 <code>res_cnt=0</code> 後連續實測</td>
-              <td><code>272 / 303</code> 有效（約 <strong>90%</strong>）</td>
-              <td><span class="badge badge-green">PASS</span></td>
-            </tr>
-            <tr>
-              <td><strong>皮膚無線部署</strong></td>
-              <td>修正 <code>WString.cpp</code> 問題後推送 <code>shuidi_3d / flat / pixel</code></td>
-              <td>21 個 <code>.rle</code> 檔 <code>uploaded=21, failed=0</code></td>
-              <td><span class="badge badge-green">PASS</span></td>
-            </tr>
-            <tr>
-              <td><strong>ntfy 手機推播</strong></td>
-              <td>UTF-8 JSON 發送「暫停 5 / 10 分鐘」繁中提醒文案與互動按鈕至手機 App</td>
-              <td>手機實收成功（<code>2026/12/31</code> 新版提醒截圖見第 08 節）</td>
-              <td><span class="badge badge-green">PASS</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 08 Showcase -->
-  <section id="s8" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">08 · 成果展示（已實拍內容）</span>
-          <h2>實機展示影片與手機推播驗證</h2>
+    <!-- Showcase -->
+    <section id="s8" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>成果展示</h2>
           <p class="section-desc">收錄 AMB82-mini 實機展示影片（YouTube Shorts）與 iPhone 端 <code>ntfy</code> 繁中推播實機截圖，支援本頁直接播放與外部開啟。</p>
         </div>
-      </div>
 
-      <div class="showcase-stack">
-        <!-- Video Showcase Card -->
-        <article id="s8-video" class="card video-showcase" aria-labelledby="demo-video-title">
-          <div class="video-stage">
-            <div class="video-frame">
-              <iframe
-                src="https://www.youtube.com/embed/2pfMt2quan0?rel=0"
-                title="人工智慧概論期末演示 — 水滴｜斷點 2.0 實機展示"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen>
-              </iframe>
-            </div>
-            <p class="video-print-url">
-              實機展示影片連結：<a href="https://youtube.com/shorts/2pfMt2quan0" target="_blank" rel="noopener">https://youtube.com/shorts/2pfMt2quan0</a>
-            </p>
-          </div>
-
-          <div class="video-details">
-            <div class="showcase-meta-top">
-              <span class="badge badge-green">已實拍</span>
-              <code class="showcase-code">YouTube Shorts · 9:16</code>
-            </div>
-            <h3 id="demo-video-title" class="showcase-title">人工智慧概論期末演示</h3>
-            <p class="showcase-lead">
-              <strong>水滴｜斷點 2.0</strong> 實機運作展示，呈現 AMB82-mini 開發板搭配 TFT 螢幕、手勢辨識與桌面番茄鐘之整合效果。可直接於左側播放器觀看，或點擊下方按鈕切換至 YouTube 頁面。
-            </p>
-
-            <dl class="video-facts">
-              <div class="video-fact-row">
-                <dt>發布頻道</dt>
-                <dd><a href="https://www.youtube.com/@xinyushoan9474" target="_blank" rel="noopener">XinYu Shoan（@xinyushoan9474）↗</a></dd>
+        <div class="showcase-stack">
+          <article id="s8-video" class="showcase-card video-showcase" aria-labelledby="demo-video-title">
+            <div class="video-stage">
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube.com/embed/2pfMt2quan0?rel=0"
+                  title="人工智慧概論期末演示 — 水滴｜斷點 2.0 實機展示"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
               </div>
-              <div class="video-fact-row">
-                <dt>影片代碼</dt>
-                <dd><code>2pfMt2quan0</code></dd>
+              <p class="video-print-url">
+                實機展示影片連結：<a href="https://youtube.com/shorts/2pfMt2quan0" target="_blank" rel="noopener">https://youtube.com/shorts/2pfMt2quan0</a>
+              </p>
+            </div>
+
+            <div class="video-details">
+              <p class="showcase-kicker">已實拍 · YouTube Shorts · 9:16</p>
+              <h3 id="demo-video-title" class="showcase-title">人工智慧概論期末演示</h3>
+              <p class="showcase-lead">
+                <strong>水滴｜斷點 2.0</strong> 實機運作展示，呈現 AMB82-mini 開發板搭配 TFT 螢幕、手勢辨識與桌面番茄鐘之整合效果。可直接於左側播放器觀看，或點擊下方按鈕切換至 YouTube 頁面。
+              </p>
+
+              <dl class="video-facts">
+                <div class="video-fact-row">
+                  <dt>發布頻道</dt>
+                  <dd><a href="https://www.youtube.com/@xinyushoan9474" target="_blank" rel="noopener">XinYu Shoan（@xinyushoan9474）↗</a></dd>
+                </div>
+                <div class="video-fact-row">
+                  <dt>影片代碼</dt>
+                  <dd><code>2pfMt2quan0</code></dd>
+                </div>
+                <div class="video-fact-row">
+                  <dt>觀看方式</dt>
+                  <dd>內嵌直式播放 · 支援全螢幕 · 保留外部超連結</dd>
+                </div>
+              </dl>
+
+              <div class="video-actions">
+                <a class="btn btn-primary" href="https://youtube.com/shorts/2pfMt2quan0" target="_blank" rel="noopener">
+                  在 YouTube Shorts 觀看 ↗
+                </a>
+                <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=2pfMt2quan0" target="_blank" rel="noopener">
+                  標準播放器開啟 ↗
+                </a>
               </div>
-              <div class="video-fact-row">
-                <dt>觀看方式</dt>
-                <dd>內嵌直式播放 · 支援全螢幕 · 保留外部超連結</dd>
-              </div>
-            </dl>
-
-            <div class="video-actions">
-              <a class="btn btn-primary" href="https://youtube.com/shorts/2pfMt2quan0" target="_blank" rel="noopener">
-                <svg class="btn-yt-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
-                </svg>
-                <span>在 YouTube Shorts 觀看 ↗</span>
-              </a>
-              <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=2pfMt2quan0" target="_blank" rel="noopener">
-                標準播放器開啟 ↗
-              </a>
+              <p class="video-hint">若校內網路環境阻擋內嵌播放器，或於 PDF 檔案檢視，請直接點選上方超連結觀看。</p>
             </div>
-            <p class="video-hint">提示：若校內網路環境阻擋內嵌播放器，或於 PDF 檔案檢視，請直接點選上方超連結觀看。</p>
-          </div>
-        </article>
+          </article>
 
-        <!-- ntfy Screenshot Card -->
-        <article class="card showcase-ntfy">
-          <div class="shot-slot filled showcase-shot">
-            <div class="slot-top">
-              <span class="badge badge-green">已實拍</span>
-              <code class="showcase-code">assets/photo_ntfy.jpg</code>
+          <article class="showcase-card showcase-ntfy">
+            <div class="showcase-shot">
+              <button type="button" class="shot-media" data-lightbox="assets/photo_ntfy.jpg" data-lightbox-title="手機端 ntfy 新版 5 / 10 分鐘提醒與互動按鈕實拍" aria-label="放大檢視手機端 ntfy 推播截圖">
+                <span class="shot-img-wrap">
+                  <img src="assets/photo_ntfy.jpg" alt="iPhone ntfy 新版 5 與 10 分鐘番茄鐘提醒推播與互動按鈕實拍截圖" loading="lazy" />
+                </span>
+                <span class="shot-caption">
+                  <span>assets/photo_ntfy.jpg</span>
+                  <span class="shot-zoom-label">放大檢視</span>
+                </span>
+              </button>
             </div>
-            <div class="shot-media" role="button" tabindex="0" data-lightbox="assets/photo_ntfy.jpg" data-lightbox-title="手機端 ntfy 新版 5 / 10 分鐘提醒與互動按鈕實拍" aria-label="放大檢視手機端 ntfy 推播截圖">
-              <span class="diagram-zoom-hint">🔍 點擊放大</span>
-              <img src="assets/photo_ntfy.jpg" alt="iPhone ntfy 新版 5 與 10 分鐘番茄鐘提醒推播與互動按鈕實拍截圖" loading="lazy" />
-            </div>
-          </div>
 
-          <div class="showcase-ntfy-body">
-            <div class="showcase-meta-top">
-              <span class="badge badge-green">已實拍 · 2026/12/31</span>
-              <code class="showcase-code">iPhone · ntfy.sh</code>
+            <div class="showcase-ntfy-body">
+              <p class="showcase-kicker">已實拍 · 2026/12/31 · iPhone ntfy.sh</p>
+              <h3 class="showcase-title">iPhone ntfy App 繁體中文推播與動作按鈕</h3>
+              <p class="showcase-lead">
+                透過 <code>ntfy.sh</code> 原生 UTF-8 JSON 格式發送通知，避免 HTTP Header 中文亂碼，於手機鎖屏與 App 內正確顯示新版繁體中文提醒（<code>水滴 ‧ 番茄鐘提醒</code>），以及「+30 分鐘去吃飯」「結束本次專注」兩顆動作按鈕。
+              </p>
+              <ul class="showcase-list">
+                <li><strong>新版實收驗證（<code>2026/12/31</code>）：</strong>上方已實收兩段新版暫停提醒——「<strong>休息 5 分鐘到了，回來繼續專注吧！</strong>」與「<strong>休息 10 分鐘了，回來繼續專注吧！</strong>」，均正確附帶兩顆動作按鈕。</li>
+                <li><strong>版本演進紀錄：</strong>畫面下方同步保留 <code>2026/12/28</code> 舊版「水滴遠端召回（離席約 1 分鐘）」與 <code>2026/12/17</code> 測試通知，方便對照收斂前後文案差異。</li>
+                <li><strong>畫面操作：</strong>點擊左側截圖可放大檢視文字與按鈕細節。</li>
+              </ul>
             </div>
-            <h3 class="showcase-title">iPhone ntfy App 繁體中文推播與動作按鈕</h3>
-            <p class="showcase-lead">
-              透過 <code>ntfy.sh</code> 原生 UTF-8 JSON 格式發送通知，避免 HTTP Header 中文亂碼，於手機鎖屏與 App 內正確顯示新版繁體中文提醒（<code>水滴 ‧ 番茄鐘提醒</code>），以及「+30 分鐘去吃飯」「結束本次專注」兩顆動作按鈕。
-            </p>
-            <ul class="showcase-list">
-              <li><strong>新版實收驗證（<code>2026/12/31</code>）：</strong>上方已實收兩段新版暫停提醒——「<strong>休息 5 分鐘到了，回來繼續專注吧！</strong>」與「<strong>休息 10 分鐘了，回來繼續專注吧！</strong>」，均正確附帶兩顆動作按鈕。</li>
-              <li><strong>版本演進紀錄：</strong>畫面下方同步保留 <code>2026/12/28</code> 舊版「水滴遠端召回（離席約 1 分鐘）」與 <code>2026/12/17</code> 測試通知，方便對照收斂前後文案差異。</li>
-              <li><strong>畫面操作：</strong>點擊左側截圖可放大檢視文字與按鈕細節。</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 Personal Reflection -->
-  <section id="s9" class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">09 · 個人心得報告</span>
-          <h2>從「拼功能」到「做產品」的工程轉念</h2>
-          <p class="section-desc">回顧整個學期的開發過程，最有價值的收穫不是寫了多少行程式，而是學會用證據懷疑直覺、用減法收斂體驗。</p>
+          </article>
         </div>
       </div>
+    </section>
 
-      <article class="reflection">
-        <blockquote class="reflection-quote">
-          「真正的嵌入式系統設計，不是把所有想得到的功能都塞進一塊板子裡，而是在有限的硬體算力與人類的注意力之間，找到最穩定、最剛好的分工。」
-        </blockquote>
+    <!-- Personal Reflection -->
+    <section id="s9" class="section">
+      <div class="container">
+        <div class="reflection-wrap">
+          <div class="section-head">
+            <h2>個人心得報告</h2>
+            <p class="section-desc">回顧整個學期的開發過程，最有價值的收穫不是寫了多少行程式，而是學會用證據懷疑直覺、用減法收斂體驗。</p>
+          </div>
 
-        <h3>一、從「板子是不是只是 Webcam？」到看懂 Edge AI 分工</h3>
-        <p>
-          剛開始因為手邊沒有 Android 實機，改用電腦本機的 Ollama 跑 <code>gemma4:e2b</code> 後，我曾一度懷疑自己：「如果電腦什麼都能跑，那 AMB82-mini 不就只是個貴一點的攝影機嗎？」直到真的翻了 AmebaPro2 的 SDK、查清 RTL8735B 內建 <code>0.4 TOPS</code> NPU 之後，才體會到板端跟主機本就屬於不同量級的任務——幾十 MB 的視覺偵測與 21 點手勢骨架留在板子本地消化，影像完全不離板、反應快又保護隱私；而 <code>4.6 GB</code> 的語言模型則在長按說話的瞬間才被喚醒。把這條邊界畫清楚，整個專案的價值才真正立起來。
-        </p>
+          <article class="reflection">
+            <blockquote class="reflection-quote">
+              「真正的嵌入式系統設計，不是把所有想得到的功能都塞進一塊板子裡，而是在有限的硬體算力與人類的注意力之間，找到最穩定、最剛好的分工。」
+            </blockquote>
 
-        <h3>二、學會「做減法」比「堆功能」難得多</h3>
-        <p>
-          中期一度越做越興奮，塞進了多頁介面、滑手機提醒、喝水提醒、物件／手勢雙模型切換與 LIFO 任務堆疊。直到教授一針見血地說作品「東一塊西一塊」，加上展示時根本不會一直盯著網頁看，我才停下來重想使用者真正需要什麼。後來決定把滑手機與多餘頁面全部砍掉，收斂成<strong>開機就是一顆好讀的大字番茄鐘、配 FIFO 順序待辦和三個不會誤翻轉的冪等手勢</strong>。結果反而驚喜——沒有切換模型的等待時間、不用背複雜手勢規則，作品第一次真正像一個放在書桌上會讓人想天天用的產品。
-        </p>
+            <h3>一、從「板子是不是只是 Webcam？」到看懂 Edge AI 分工</h3>
+            <p>
+              剛開始因為手邊沒有 Android 實機，改用電腦本機的 Ollama 跑 <code>gemma4:e2b</code> 後，我曾一度懷疑自己：「如果電腦什麼都能跑，那 AMB82-mini 不就只是個貴一點的攝影機嗎？」直到真的翻了 AmebaPro2 的 SDK、查清 RTL8735B 內建 <code>0.4 TOPS</code> NPU 之後，才體會到板端跟主機本就屬於不同量級的任務——幾十 MB 的視覺偵測與 21 點手勢骨架留在板子本地消化，影像完全不離板、反應快又保護隱私；而 <code>4.6 GB</code> 的語言模型則在長按說話的瞬間才被喚醒。把這條邊界畫清楚，整個專案的價值才真正立起來。
+            </p>
 
-        <h3>三、不迷信規格書與直覺，讓數據說話</h3>
-        <p>
-          這學期踩過最痛、但也最有成就感的坑有兩個。第一個是無線上傳皮膚到 SD 卡時「1 層資料夾全過、2 層全失敗」，靠 4-byte 最小測試檔與序列埠錯誤碼一路追進去，最後竟然在 Realtek 官方 Arduino Core 原始碼 <code>WString.cpp</code> 裡抓出誤用 <code>strchr</code> 的底層 Bug；那瞬間深刻體會到控制變因排查法比瞎猜有用一萬倍。第二個是 <code>Gemma 4</code> 音訊延遲暴衝到將近 90 秒時，原本以為筆電有 RTX 3050 Ti 獨顯一定比 CPU 快，實際量完才發現 4.6 GB 模型把 4 GB 顯存擠爆換頁，切換成純 CPU 常駐反而從 <code>88.6 秒</code> 直接降到 <strong><code>2.2 秒</code>（快了將近 40 倍）</strong>。還有右手比 <code>👎</code> 比較容易失敗，一度懷疑是模型偏心，後來才發現是我自己右手習慣只收第一個指節——工程除錯到最後，往往也會遇到很真實的人因細節。
-        </p>
+            <h3>二、學會「做減法」比「堆功能」難得多</h3>
+            <p>
+              中期一度越做越興奮，塞進了多頁介面、滑手機提醒、喝水提醒、物件／手勢雙模型切換與 LIFO 任務堆疊。直到教授一針見血地說作品「東一塊西一塊」，加上展示時根本不會一直盯著網頁看，我才停下來重想使用者真正需要什麼。後來決定把滑手機與多餘頁面全部砍掉，收斂成<strong>開機就是一顆好讀的大字番茄鐘、配 FIFO 順序待辦和三個不會誤翻轉的冪等手勢</strong>。結果反而驚喜——沒有切換模型的等待時間、不用背複雜手勢規則，作品第一次真正像一個放在書桌上會讓人想天天用的產品。
+            </p>
 
-        <h3>四、未來延伸與總結</h3>
-        <p>
-          透過這次實作，我完整走過了硬體接線除錯、嵌入式 C++ 韌體、FatFS／SPI 底層特性、FastAPI 後端狀態機、本機 LLM 效能調優與自動化驗證的閉環。由於系統從一開始就對齊了標準 <code>:11434</code> HTTP 介面與白名單 API，未來若有機會搭配 Android 實機或加裝 3D 列印小外殼，就能直接升級成真正隨身、可離線帶著走的桌面學習夥伴。這次的每一個踩坑紀錄，都會是我接下來做專題與系統整合最紮實的底氣。
-        </p>
+            <h3>三、不迷信規格書與直覺，讓數據說話</h3>
+            <p>
+              這學期踩過最痛、但也最有成就感的坑有兩個。第一個是無線上傳皮膚到 SD 卡時「1 層資料夾全過、2 層全失敗」，靠 4-byte 最小測試檔與序列埠錯誤碼一路追進去，最後竟然在 Realtek 官方 Arduino Core 原始碼 <code>WString.cpp</code> 裡抓出誤用 <code>strchr</code> 的底層 Bug；那瞬間深刻體會到控制變因排查法比瞎猜有用一萬倍。第二個是 <code>Gemma 4</code> 音訊延遲暴衝到將近 90 秒時，原本以為筆電有 RTX 3050 Ti 獨顯一定比 CPU 快，實際量完才發現 4.6 GB 模型把 4 GB 顯存擠爆換頁，切換成純 CPU 常駐反而從 <code>88.6 秒</code> 直接降到 <strong><code>2.2 秒</code>（快了將近 40 倍）</strong>。還有右手比 <code>👎</code> 比較容易失敗，一度懷疑是模型偏心，後來才發現是我自己右手習慣只收第一個指節——工程除錯到最後，往往也會遇到很真實的人因細節。
+            </p>
 
-        <div class="signoff">
-          <span>撰寫：電機三A · 01353036 · 邱紹安</span>
-          <span>最後更新：2027-01-03 · 水滴｜斷點 2.0</span>
+            <h3>四、未來延伸與總結</h3>
+            <p>
+              透過這次實作，我完整走過了硬體接線除錯、嵌入式 C++ 韌體、FatFS／SPI 底層特性、FastAPI 後端狀態機、本機 LLM 效能調優與自動化驗證的閉環。由於系統從一開始就對齊了標準 <code>:11434</code> HTTP 介面與白名單 API，未來若有機會搭配 Android 實機或加裝 3D 列印小外殼，就能直接升級成真正隨身、可離線帶著走的桌面學習夥伴。這次的每一個踩坑紀錄，都會是我接下來做專題與系統整合最紮實的底氣。
+            </p>
+
+            <div class="signoff">
+              <span>撰寫：電機三A · 01353036 · 邱紹安</span>
+              <span>最後更新：2027-01-03 · 水滴｜斷點 2.0</span>
+            </div>
+          </article>
         </div>
-      </article>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- 10 Acknowledgments -->
-  <section id="s10" class="section section-alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="sec-num">10 · 銘謝</span>
+    <!-- Special Acknowledgments -->
+    <section id="s10" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
           <h2>特別銘謝</h2>
           <p class="section-desc">沒有這一路上的技術夥伴、指導建議、日夜燃燒與情緒價值，水滴｜斷點 2.0 走不到最後的實機展示。</p>
         </div>
-      </div>
 
-      <div class="grid-5">
-        <article class="card ack-card">
-          <div class="ack-head">
-            <span class="ack-num">01</span>
+        <div class="ack-grid">
+          <article class="ack-item">
             <span class="ack-role">指導教授</span>
-          </div>
-          <h3>郭子仁 教授</h3>
-          <p>感謝期中一針見血的回饋與方向指導，提醒將重心收斂回穩定、好讀且真正好用的單一桌面產品。</p>
-        </article>
+            <h3>郭子仁 教授</h3>
+            <p>感謝期中一針見血的回饋與方向指導，提醒將重心收斂回穩定、好讀且真正好用的單一桌面產品。</p>
+          </article>
 
-        <article class="card ack-card ack-card-minimal">
-          <div class="ack-head">
-            <span class="ack-num">02</span>
+          <article class="ack-item ack-item-minimal">
             <span class="ack-role">AI 開發夥伴</span>
-          </div>
-          <h3>ChatGPT / OpenAI Codex</h3>
-        </article>
+            <h3>ChatGPT / OpenAI Codex</h3>
+          </article>
 
-        <article class="card ack-card ack-card-minimal">
-          <div class="ack-head">
-            <span class="ack-num">03</span>
+          <article class="ack-item ack-item-minimal">
             <span class="ack-role">AI 協作夥伴</span>
-          </div>
-          <h3>Google Gemini / Antigravity</h3>
-        </article>
+            <h3>Google Gemini / Antigravity</h3>
+          </article>
 
-        <article class="card ack-card">
-          <div class="ack-head">
-            <span class="ack-num">04</span>
+          <article class="ack-item">
             <span class="ack-role">最硬核的後盾</span>
-          </div>
-          <h3>我的肝</h3>
-          <p>感謝沒日沒夜陪著燒板、追 Bug、跑測試、調效能與趕報告，一路硬撐完整個學期的開發馬拉松。</p>
-        </article>
+            <h3>我的肝</h3>
+            <p>感謝沒日沒夜陪著燒板、追 Bug、跑測試、調效能與趕報告，一路硬撐完整個學期的開發馬拉松。</p>
+          </article>
 
-        <article class="card ack-card">
-          <div class="ack-head">
-            <span class="ack-num">05</span>
+          <article class="ack-item">
             <span class="ack-role">組員</span>
-          </div>
-          <h3>張光信</h3>
-          <p>提供情緒價值。</p>
-        </article>
+            <h3>張光信</h3>
+            <p>提供情緒價值。</p>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">
-      水滴｜斷點 2.0（Shuidi Breakpoint 2.0）期末實作報告 · 以 GitHub Pages 發布 ·
+      水滴｜斷點 2.0（Shuidi Breakpoint 2.0）期末實作報告・邱紹安、張光信・以 GitHub Pages 發布・
       <a href="https://github.com/shoanchiou/AI-plush-giraffe" target="_blank" rel="noopener">GitHub Repository</a>
     </div>
   </footer>
@@ -884,7 +872,7 @@ FROM gemma4:e2b
       <div id="lb-title" class="lightbox-title">圖表檢視</div>
       <div class="lightbox-actions">
         <button type="button" id="lb-zoom" class="btn btn-secondary btn-sm">放大 155%</button>
-        <button type="button" id="lb-close" class="btn btn-secondary btn-sm" aria-label="關閉燈箱">✕ 關閉</button>
+        <button type="button" id="lb-close" class="btn btn-secondary btn-sm" aria-label="關閉燈箱">關閉</button>
       </div>
     </div>
     <div id="lb-body" class="lightbox-body">
