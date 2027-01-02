@@ -108,21 +108,36 @@
   }
 
   // ---------- Scroll Spy ----------
+  const navContainer = document.querySelector(".nav-links");
   const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
   const sections = navLinks
     .map((a) => document.querySelector(a.getAttribute("href")))
     .filter(Boolean);
+  let lastActiveId = null;
 
   function setActiveNav(id) {
+    let activeLink = null;
     navLinks.forEach((a) => {
       const active = a.getAttribute("href") === id;
       a.classList.toggle("active", active);
       if (active) {
         a.setAttribute("aria-current", "location");
+        activeLink = a;
       } else {
         a.removeAttribute("aria-current");
       }
     });
+
+    if (id !== lastActiveId) {
+      lastActiveId = id;
+      if (activeLink && navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+        const cRect = navContainer.getBoundingClientRect();
+        const lRect = activeLink.getBoundingClientRect();
+        const targetLeft =
+          navContainer.scrollLeft + (lRect.left - cRect.left) - (cRect.width - lRect.width) / 2;
+        navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      }
+    }
   }
 
   if ("IntersectionObserver" in window && sections.length) {
